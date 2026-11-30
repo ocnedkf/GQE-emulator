@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "EEF72CD7AE91D14097D4338F9BBDDA2C0F095047ED071ABBAF9599F738BC7C2A" "initialization-sh" "初始化脚本"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "200FA9BA1462F784BAC2EF9714168B7F966FCEC08EF9FE16D5E75ECEB7287877" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -735,7 +735,7 @@ check_config_files() {
     if [[ ! "$(cat $GQE_DATA/config/resolution.txt)" =~ ^[0-9]+[xX][0-9]+$ ]]; then
         echo "1024x768" > "$GQE_DATA/config/resolution.txt"
     fi
-    
+
     # 时区文件
     if [ ! -s "$GQE_DATA/config/timezone.txt" ]; then
         echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
@@ -749,7 +749,7 @@ if [ ! -d "$GQE_DATA/config" ]; then
     echo "20" > "$GQE_DATA/config/audio_delay.txt"
     echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
     echo "1024x768" > "$GQE_DATA/config/resolution.txt"
-    echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
+    echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
 else
     check_config_files
 fi

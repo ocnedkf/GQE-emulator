@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "6676D63BC43CDF0D8340DF4B3712F6D061298E6DB862B2709138E4A45B777EB6" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "50D8859E7561350931531B19149216D4771F321990373C0AA55CD20F1F41F425" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"

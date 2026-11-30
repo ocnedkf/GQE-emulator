@@ -257,10 +257,10 @@ var_all > $GQE_CONFIG_PATH/all_var.txt
 echo "dxvk.hud = 1" > $GQE_CONFIG_PATH/dxvk_settings.ini
 echo "virpipe" > $GQE_CONFIG_PATH/mesa_var.txt
 mkdir -p "$GQE_DATA"/config
-echo "virglrenderer" > "$GQE_DATA"/virgl_backend.txt
+echo "virglrenderer" > "$GQE_DATA"/config/virgl_backend.txt
 echo "default" > "$GQE_DATA"/config/dpi.txt
 echo "20" > "$GQE_DATA/config/audio_delay.txt"
-echo "en_US.UTF-8" > "$GQE_DATA/timezone.txt"
+echo "en_US.UTF-8" > "$GQE_DATA/config/timezone.txt"
 
 
 echo "Configuration Completed"

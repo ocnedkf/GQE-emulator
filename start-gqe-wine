@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env bash
 
-trap 'clear; echo "Closing..."; if ps a | grep -q "[w]ine"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
+trap 'clear; echo "Closing..."; if ps a | grep -q "[w]ine64"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
 
 export HOME="/data/data/com.termux/files/home"
 if [ ! -d "$HOME/storage" ]; then
@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "50198F3939420CE4649C934BC8D92567E45251EEFD9FCA2F174B55FEB15EE944" "initialization-sh" "initialization script"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "A096ED1E60217F5A0783174097E177EEAE533674115F077E0BBAF1D49518EB97" "initialization-sh" "initialization script"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -101,7 +101,7 @@ reinit_var() {
                 return 0
                 ;;
             2)
-                nano "$GQE_START/all_var.txt"
+                nano "$HOME/storage/shared/.gqe-start/all_var.txt"
                 clear
                 return 0
                 ;;
@@ -182,10 +182,10 @@ gqe_display_settings() {
             if [[ "$dpi_value" =~ ^[0-9]{2,3}$ ]] && (( dpi_value >= 96 && dpi_value <= 240 )); then
                 echo "$dpi_value" > "$GQE_DATA/config/dpi.txt"
 
-                DPI_HEX=$(printf '%08x\n' "dpi_value")
+                DPI_HEX=$(printf '%08x\n' "$dpi_value")
                 echo "Windows Registry Editor Version 5.00" > dpiset.reg
                 echo "[HKEY_CURRENT_USER\Software\Wine\Fonts]" >> dpiset.reg
-                echo "\"LogPixels\"=dword:$DPI_HEX" >> dpiset.reg
+                printf '"LogPixels"=dword:%s\n' "$DPI_HEX" >> dpiset.reg
                 echo "regedit /s Z:\\home\\dpiset.reg" > set.bat
                 grun "$BOX64" wine64 Z://home//set.bat >/dev/null 2>&1
                 rm -f set.bat dpiset.reg

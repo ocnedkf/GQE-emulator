@@ -749,7 +749,7 @@ if [ ! -d "$GQE_DATA/config" ]; then
     echo "20" > "$GQE_DATA/config/audio_delay.txt"
     echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
     echo "1024x768" > "$GQE_DATA/config/resolution.txt"
-    echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
+    echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
 else
     check_config_files
 fi

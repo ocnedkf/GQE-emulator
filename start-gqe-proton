@@ -268,7 +268,7 @@ gqe_wine_settings() {
             ;;
         2)
         clear
-            echo -e "Wine information\n\nWine version: 9.16-custom\nWine prefix path: $GQE_DATA/.wine\nWine mode: Wow64\nWine build by ocnedkf"
+            echo -e "Wine information\n\nWine version: proton-11.0-custom\nWine prefix path: $GQE_DATA/.wine\nWine mode: Wow64\nWine build by ocnedkf"
             read -p "Press any key to return..." -n1 -s
             clear
             ;;
@@ -698,6 +698,7 @@ done
 
 check_config_files() {
     # DPI file
+    dpi_value=$(cat "$GQE_DATA/config/dpi.txt" 2>/dev/null || echo "default")
     if [ -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
         echo "default" > "$GQE_DATA/config/dpi.txt"
     fi

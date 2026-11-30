@@ -150,9 +150,9 @@ while true; do
     
         setup_gqe_scripts \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" \
-            "A096ED1E60217F5A0783174097E177EEAE533674115F077E0BBAF1D49518EB97" \
+            "6673499124C34ED09A154EDE69C89F8D967931CA16997B963C47469ED8D02266" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/start-gqe-wine" \
-            "2A2639E5DF82ED88C679E7BA4AD7B55DA29E48742075C9E4DFFDB643ABBD6D04"
+            "30BF427D67D0AA1B878721536119DAB1D711698DDA3EB0C1916B1DC4A547AA50"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -161,9 +161,9 @@ while true; do
         
         setup_gqe_scripts \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" \
-            "2EDE767336D966A3595E3A5CBF91A50DEF75EF1DC4551773ABC0969E9AD4AAB7" \
+            "6E8DFB8147D1B107C946A5880737FAB21C086FCA9909A60927BC3A3F46BB7D37" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/start-gqe-proton" \
-            "559F49461EFF67ADE08302710FB0FDDCA1EDE21907168A4504B1045AF1B74775"
+            "96CAB55CEAB5A3D8F12725BCE99FE38838891BBF55A90C265C85DC010E8B1FD2"
         break
     else
         clear
@@ -181,7 +181,7 @@ download_file https://github.com/ocnedkf/GQE-emulator/releases/download/v0.1-bet
 extract_file "Fonts" "fonts.tar.xz" "$GQE_DATA/wine/share/wine/fonts"
 
 # download and set up GQE termination script
-download_file https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/kill-gqe "FE5EA743D73383CA8AFB2494AD2A1C13B480179E5108CA93D3F5760507BDB0F2" "kill-gqe" "Termination Script"
+download_file https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/kill-gqe "a465215221b89a7da19a6cabe435af50374e11766edcfc7bf88b29726e53194f" "kill-gqe" "Termination Script"
 mv $PREFIX/tmp/kill-gqe $PREFIX/bin/kill-gqe
 chmod +x $PREFIX/bin/kill-gqe
 

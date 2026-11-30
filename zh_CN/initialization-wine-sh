@@ -262,7 +262,7 @@ mkdir -p "$GQE_DATA"/config
 echo "virglrenderer" > "$GQE_DATA"/config/virgl_backend.txt
 echo "default" > "$GQE_DATA"/config/dpi.txt
 echo "20" > "$GQE_DATA/config/audio_delay.txt"
-echo "zh_CN.UTF-8" > "$GQE_DATA/config/timezone.txt"
+echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
 
 echo "配置完成"
 echo -e "\n初始化完成\n"

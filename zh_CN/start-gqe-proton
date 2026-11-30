@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "A12AC7EAA21593CBC6E68F7F88265D2AFEC8822F6E884D476812BCC20AA72F47" "initialization-sh" "初始化脚本"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "EEF72CD7AE91D14097D4338F9BBDDA2C0F095047ED071ABBAF9599F738BC7C2A" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -709,7 +709,7 @@ done
 
 check_config_files() {
     # DPI文件
-    if [ ! -s "$GQE_DATA/config/dpi.txt" ]; then
+    if [ -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
         echo "default" > "$GQE_DATA/config/dpi.txt"
     fi
     if [ "$(cat "$GQE_DATA/config/dpi.txt")" = "default" ]; then
@@ -730,6 +730,9 @@ check_config_files() {
 
     # 分辨率文件
     if [ ! -s "$GQE_DATA/config/resolution.txt" ]; then
+        echo "1024x768" > "$GQE_DATA/config/resolution.txt"
+    fi
+    if [[ ! "$(cat $GQE_DATA/config/resolution.txt)" =~ ^[0-9]+[xX][0-9]+$ ]]; then
         echo "1024x768" > "$GQE_DATA/config/resolution.txt"
     fi
     
@@ -816,7 +819,7 @@ start_x11vnc() {
     sleep 1
     export DISPLAY="$DISPLAY"
     x11vnc -display "$DISPLAY" -R stop >/dev/null 2>&1
-    x11vnc -display "$DISPLAY" -N -forever -shared >/dev/null 2>&1 &
+    x11vnc -display "$DISPLAY" -N -forever -nopw -shared >/dev/null 2>&1 &
     echo "VNC 服务已启动，可连接 localhost${DISPLAY}"
 }
 

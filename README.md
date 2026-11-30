@@ -71,7 +71,7 @@ Configuration files are located at:
 | File name | Description |
 | --- | --- |
 | `all_var.txt` | GQE global environment variables |
-| `dxvk_settings` | DXVK configuration file |
+| `dxvk_settings.ini` | DXVK configuration file |
 | `mesa_var.txt` | Mesa Gallium driver selection |
 | `mesa_var_v.txt` | Mesa Vulkan driver selection |
 | `mesa_var_f.txt` | Path to the Vulkan ICD JSON manifest file |

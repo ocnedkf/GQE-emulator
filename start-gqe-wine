@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "6673499124C34ED09A154EDE69C89F8D967931CA16997B963C47469ED8D02266" "initialization-sh" "initialization script"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "1105E837EDDC554A68432E6F4A78B3C5E17CD7FFD54E1FB8912FCC5635AE2369" "initialization-sh" "initialization script"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -735,7 +735,7 @@ check_config_files() {
     
     # Timezone file
     if [ ! -s "$GQE_DATA/config/timezone.txt" ]; then
-        echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
+        echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
     fi
 }
 

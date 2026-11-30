@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "6E8DFB8147D1B107C946A5880737FAB21C086FCA9909A60927BC3A3F46BB7D37" "initialization-sh" "initialization script"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" "D2BF4650C73FEB469FC9CDE45598BC6CF509704968CD9C8E43C74EC34AA04BCB" "initialization-sh" "initialization script"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -727,9 +727,21 @@ check_config_files() {
     
     # Timezone file
     if [ ! -s "$GQE_DATA/config/timezone.txt" ]; then
-        echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
+        echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
     fi
 }
+
+if [ ! -d "$GQE_DATA/config" ]; then
+    echo -e "\033[31mError: Configuration folder is corrupted!\nAll settings will be reset to default\033[0m"
+    mkdir -p "$GQE_DATA/config"
+    echo "default" > "$GQE_DATA/config/dpi.txt"
+    echo "20" > "$GQE_DATA/config/audio_delay.txt"
+    echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
+    echo "1024x768" > "$GQE_DATA/config/resolution.txt"
+    echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
+else
+    check_config_files
+fi
 
 # Refactored pre-check section: misc, prefix, X11, audio, backend, config (done)
 

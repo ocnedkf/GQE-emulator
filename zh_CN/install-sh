@@ -152,7 +152,7 @@ while true; do
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/initialization-wine-sh" \
             "50198F3939420CE4649C934BC8D92567E45251EEFD9FCA2F174B55FEB15EE944" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/start-gqe-wine" \
-            "4EB5CE4DD76E8F2D7D958056A1AA9A13374590AE9424848AE0EF6EA5D6E4B145"
+            "88F77624E69E98123CC7E808B797026F2B2112C1D24F52C0E8A11CB5AD94DBD9"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -163,7 +163,7 @@ while true; do
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/initialization-proton-sh" \
             "A12AC7EAA21593CBC6E68F7F88265D2AFEC8822F6E884D476812BCC20AA72F47" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/start-gqe-proton" \
-            "B4E3AC302E04E3F25BFE06E7222B7BE98E006CD5C2C57002C403E08686ECD5F9"
+            "604CF0B066E3D88B175B16DDE9D163DBB65F00AD075118773477FA7C5268AA19"
         break
     else
         clear
@@ -181,7 +181,7 @@ download_file https://v6.gh-proxy.org/https://github.com/ocnedkf/GQE-emulator/re
 extract_file "字体文件" "fonts.tar.xz" "$GQE_DATA/wine/share/wine/fonts"
 
 # download and set up GQE termination script
-download_file https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/kill-gqe "2aee551587d018c4c657d5e4b486d3df46f92598b344a7be8fbdb9a8b80c2632" "kill-gqe" "终止脚本"
+download_file https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/kill-gqe "41A37E47B8CF298FEBC8FC84E3D14A5619AFC31CDE35E4D3F48462162E56C070" "kill-gqe" "终止脚本"
 mv $PREFIX/tmp/kill-gqe $PREFIX/bin/kill-gqe
 chmod +x $PREFIX/bin/kill-gqe
 

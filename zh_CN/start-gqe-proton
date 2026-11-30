@@ -101,7 +101,7 @@ reinit_var() {
                 return 0
                 ;;
             2)
-                nano "$GQE_START/all_var.txt"
+                nano "$HOME/storage/shared/.gqe-start/all_var.txt"
                 clear
                 return 0
                 ;;
@@ -185,7 +185,7 @@ gqe_display_settings() {
                 DPI_HEX=$(printf '%08x\n' "$dpi_value")
                 echo "Windows Registry Editor Version 5.00" > dpiset.reg
                 echo "[HKEY_CURRENT_USER\Software\Wine\Fonts]" >> dpiset.reg
-                echo "\"LogPixels\"=dword:$DPI_HEX" >> dpiset.reg
+                printf '"LogPixels"=dword:%s\n' "$DPI_HEX" >> dpiset.reg
                 echo "regedit /s Z:\\home\\dpiset.reg" > set.bat
                 grun "$BOX64" wine Z://home//set.bat >/dev/null 2>&1
                 rm -f set.bat dpiset.reg

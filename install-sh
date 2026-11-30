@@ -152,7 +152,7 @@ while true; do
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" \
             "A096ED1E60217F5A0783174097E177EEAE533674115F077E0BBAF1D49518EB97" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/start-gqe-wine" \
-            "D02FCEDCE756BC8DB46688C9F75528AA9D6874C1599D2884B7752D95DF9D62F3"
+            "2A2639E5DF82ED88C679E7BA4AD7B55DA29E48742075C9E4DFFDB643ABBD6D04"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -163,7 +163,7 @@ while true; do
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-proton-sh" \
             "2EDE767336D966A3595E3A5CBF91A50DEF75EF1DC4551773ABC0969E9AD4AAB7" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/start-gqe-proton" \
-            "B49D98020945E10653EA12B8A1DA7833EC17D8E75B123714E0C1409893D6CE0D"
+            "559F49461EFF67ADE08302710FB0FDDCA1EDE21907168A4504B1045AF1B74775"
         break
     else
         clear
@@ -181,7 +181,7 @@ download_file https://github.com/ocnedkf/GQE-emulator/releases/download/v0.1-bet
 extract_file "Fonts" "fonts.tar.xz" "$GQE_DATA/wine/share/wine/fonts"
 
 # download and set up GQE termination script
-download_file https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/kill-gqe "a465215221b89a7da19a6cabe435af50374e11766edcfc7bf88b29726e53194f" "kill-gqe" "Termination Script"
+download_file https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/kill-gqe "FE5EA743D73383CA8AFB2494AD2A1C13B480179E5108CA93D3F5760507BDB0F2" "kill-gqe" "Termination Script"
 mv $PREFIX/tmp/kill-gqe $PREFIX/bin/kill-gqe
 chmod +x $PREFIX/bin/kill-gqe
 

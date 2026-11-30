@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env bash
 
-trap 'clear; echo "关闭中..."; if ps a | grep -q "[w]ine"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
+trap 'clear; echo "关闭中..."; if ps a | grep -q "[w]ine64"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
 
 export HOME="/data/data/com.termux/files/home"
 if [ ! -d "$HOME/storage" ]; then
@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "4EB5CE4DD76E8F2D7D958056A1AA9A13374590AE9424848AE0EF6EA5D6E4B145" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "50198F3939420CE4649C934BC8D92567E45251EEFD9FCA2F174B55FEB15EE944" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -101,7 +101,7 @@ reinit_var() {
                 return 0
                 ;;
             2)
-                nano "$GQE_START/all_var.txt"
+                nano "$HOME/storage/shared/.gqe-start/all_var.txt"
                 clear
                 return 0
                 ;;
@@ -185,7 +185,7 @@ gqe_display_settings() {
                 DPI_HEX=$(printf '%08x\n' "$dpi_value")
                 echo "Windows Registry Editor Version 5.00" > dpiset.reg
                 echo "[HKEY_CURRENT_USER\Software\Wine\Fonts]" >> dpiset.reg
-                echo "\"LogPixels\"=dword:$DPI_HEX" >> dpiset.reg
+                printf '"LogPixels"=dword:%s\n' "$DPI_HEX" >> dpiset.reg
                 echo "regedit /s Z:\\home\\dpiset.reg" > set.bat
                 grun "$BOX64" wine64 Z://home//set.bat >/dev/null 2>&1
                 rm -f set.bat dpiset.reg

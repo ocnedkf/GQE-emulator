@@ -233,7 +233,7 @@ mkdir -p "$GQE_DATA"/config
 echo "virglrenderer" > "$GQE_DATA"/config/virgl_backend.txt
 echo "default" > "$GQE_DATA"/config/dpi.txt
 echo "20" > "$GQE_DATA/config/audio_delay.txt"
-echo "en_US.UTF-8" > "$GQE_DATA/config/timezone.txt"
+echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
 
 echo "Configuration Completed"
 echo -e "\nInitialization completed\n"

@@ -68,7 +68,7 @@ kill-gqe
 | 文件名 | 说明 |
 | --- | --- |
 | `all_var.txt` | GQE 全局环境变量 |
-| `dxvk_settings` | DXVK 配置文件 |
+| `dxvk_settings.ini` | DXVK 配置文件 |
 | `mesa_var.txt` | Mesa Gallium 驱动选择 |
 | `mesa_var_v.txt` | Mesa Vulkan 驱动选择 |
 | `mesa_var_f.txt` | Vulkan ICD JSON 清单文件的路径 |

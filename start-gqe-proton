@@ -58,7 +58,6 @@ EOF
 
 show_version() {
     echo "v0.4.1-beta"
-    exit 0
 }
 
 show_help() {
@@ -153,7 +152,7 @@ EOF
 }
 
 echo_about_gqe() {
-        clear
+    clear
     echo -e "GQE Emulator v0.4.1-beta\n"
     echo -e "Author: ocnedkf\n"
     echo -e "GitHub: https://github.com/ocnedkf/GQE-emulator\n"
@@ -166,7 +165,7 @@ gqe_display_settings() {
     read -e -p "Enter an option (1-3): " display_choice
     case $display_choice in
         1)
-                clear
+            clear
             echo -e "Preset resolutions:\n\n1) 320x200\n2) 320x420\n3) 352x288\n4) 400x240\n5) 640x350\n6) 640x480 (recommended)\n7) 800x480\n8) 800x600 (recommended)\n9) 1024x768 (recommended)\n10) 1280x720 (recommended)\n11) 1280x960 (recommended)\n12) 1280x1024 (recommended)\n13) 1400x1024\n14) 1600x1200 (recommended)\n15) 1366x768\n16) 1680x1050 (recommended)\n17) 1920x1080 (recommended)\n18) 1920x1200\n19) 2048x1536\n20) 2560x1600 (recommended)\n21) 2560x2048\n22) 3840x2160 (recommended)\n23) 7680x4320"
             read -e -p "Enter a resolution: " resolution_choice
             if [[ "$resolution_choice" =~ ^[0-9]+[xX][0-9]+$ ]]; then

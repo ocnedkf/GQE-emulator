@@ -80,7 +80,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "50D8859E7561350931531B19149216D4771F321990373C0AA55CD20F1F41F425" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "9F1368169658401280C60D73028DD225E080D5691B6750BE43E6BF8E711CC45E" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -711,7 +711,7 @@ done
 check_config_files() {
     # DPI文件
     dpi_value=$(cat "$GQE_DATA/config/dpi.txt" 2>/dev/null || echo "default")
-    if [ -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
+    if [ ! -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
         echo "default" > "$GQE_DATA/config/dpi.txt"
     fi
     if [ "$(cat "$GQE_DATA/config/dpi.txt")" = "default" ]; then
@@ -867,14 +867,15 @@ if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
 fi
 
 # 启动Wine桌面
+export LD_LIBRARY_PATH="$GQE_DATA/lib":$LD_LIBRARY_PATH
+export resolution=$(cat "$GQE_DATA/config/resolution.txt")
 env \
 DISPLAY=:13 \
 PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
 LC_ALL=zh_CN.UTF-8 \
-resolution=$(cat "$GQE_DATA/config/resolution.txt") \
-grun "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # 清理工作
 if [ "$GQE_ONLY_VNC" = "1" ]; then

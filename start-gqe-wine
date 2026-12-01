@@ -58,7 +58,6 @@ EOF
 
 show_version() {
     echo "v0.4.1-beta"
-    exit 0
 }
 
 show_help() {

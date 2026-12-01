@@ -707,7 +707,7 @@ done
 check_config_files() {
     # DPI file
     dpi_value=$(cat "$GQE_DATA/config/dpi.txt" 2>/dev/null || echo "default")
-    if [ -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
+    if [ ! -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
         echo "default" > "$GQE_DATA/config/dpi.txt"
     fi
     if [ "$(cat "$GQE_DATA/config/dpi.txt")" = "default" ]; then
@@ -863,14 +863,14 @@ if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
 fi
 
 # Start Wine Desktop
+export LD_LIBRARY_PATH="$GQE_DATA/lib":$LD_LIBRARY_PATH
+export resolution=$(cat "$GQE_DATA/config/resolution.txt")
 env \
 DISPLAY=:13 \
 PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
-LC_ALL=zh_CN.UTF-8 \
-resolution=$(cat "$GQE_DATA/config/resolution.txt") \
-grun "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # Cleanup
 if [ "$GQE_ONLY_VNC" = "1" ]; then

@@ -186,7 +186,7 @@ gqe_display_settings() {
                 echo "[HKEY_CURRENT_USER\Software\Wine\Fonts]" >> dpiset.reg
                 printf '"LogPixels"=dword:%s\n' "$DPI_HEX" >> dpiset.reg
                 echo "regedit /s Z:\\home\\dpiset.reg" > set.bat
-                grun "$BOX64" wine Z://home//set.bat >/dev/null 2>&1
+                grun "$BOX64" wine Z:\\home\\set.bat >/dev/null 2>&1
                 rm -f set.bat dpiset.reg
 
                 echo "DPI已保存为: $dpi_value"

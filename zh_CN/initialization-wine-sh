@@ -5,7 +5,6 @@ var_all(){
 # GQE-emulator 环境变量
 export HOME="/data/data/com.termux/files/home"
 export GQE_DATA="$HOME/.gqe-data-v0.4"
-export GQE_START="$HOME/storage/shared/.gqe-start"
 export WINEPREFIX="${GQE_DATA}/.wine"
 export GQE_CONFIG_PATH="$HOME/storage/shared/.gqe-start"
 export DXVK_CONFIG_FILE="$GQE_CONFIG_PATH/dxvk_settings.ini"

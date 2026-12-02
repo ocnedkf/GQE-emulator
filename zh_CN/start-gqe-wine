@@ -79,7 +79,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "9F1368169658401280C60D73028DD225E080D5691B6750BE43E6BF8E711CC45E" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "CFE342338580CBA0D65F53DF8EBF34C7C6D3D4A087FA6D6E39786432C3C669C2" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -259,7 +259,7 @@ gqe_wine_settings() {
                 echo "\"$dll_name\"=\"$dll_type\"" >> dllset.reg
 
                 echo "regedit /s Z:\\home\\dllset.reg" > set.bat
-                grun "$BOX64" wine64 Z://home//set.bat >/dev/null 2>&1
+                grun "$BOX64" wine64 Z:\\home\\set.bat >/dev/null 2>&1
                 rm -f dllset.reg set.bat
 
                 echo "已设置 $dll_name 为 $dll_type"

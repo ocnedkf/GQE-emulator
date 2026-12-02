@@ -259,7 +259,7 @@ gqe_wine_settings() {
                 echo "\"$dll_name\"=\"$dll_type\"" >> dllset.reg
 
                 echo "regedit /s Z:\\home\\dllset.reg" > set.bat
-                grun "$BOX64" wine Z://home//set.bat >/dev/null 2>&1
+                grun "$BOX64" wine Z:\\home\\set.bat >/dev/null 2>&1
                 rm -f dllset.reg set.bat
 
                 echo "已设置 $dll_name 为 $dll_type"

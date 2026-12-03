@@ -2,7 +2,7 @@
 <!-- cspell:disable -->
 
 > [!NOTE]
-> 当前为 v0.4.1-beta 频道
+> 当前为 v0.4.2-beta 频道
 
 > [!WARNING]
 > 当前模拟器仍处于测试阶段，可能存在尚未发现的错误。如有不便，我们深表歉意，并感谢你的理解与支持。
@@ -20,7 +20,7 @@ GQE 是一款用于在 Android ARM64 设备上运行 Windows x86_64 程序的模
 在 Termux 中执行以下命令，并确保使用 64 位版本。
 
 ```bash
-curl -s -o g https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/install-sh && chmod +x g && ./g
+curl -s -o g https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/install-sh && chmod +x g && ./g
 ```
 
 # 启动 GQE
@@ -92,7 +92,7 @@ kill-gqe
 执行：
 
 ```bash
-curl -s -o u https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/zh_CN/uninstall-gqe && chmod +x u && ./u
+curl -s -o u https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/uninstall-gqe && chmod +x u && ./u
 ```
 
 > [!WARNING]

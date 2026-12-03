@@ -52,12 +52,12 @@ GQE-emulator by ocnedkf
 
 GQE-emulator 是一个可用于运行windows x86_64程序的模拟器
 
-详情请见: https://github.com/ocnedkf/GQE-emulator/tree/v0.4.1-beta
+详情请见: https://github.com/ocnedkf/GQE-emulator/tree/v0.4.2-beta
 EOF
 }
 
 show_version() {
-    echo "v0.4.1-beta"
+    echo "v0.4.2-beta"
 }
 
 show_help() {
@@ -79,7 +79,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.1-beta/initialization-wine-sh" "CFE342338580CBA0D65F53DF8EBF34C7C6D3D4A087FA6D6E39786432C3C669C2" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/initialization-wine-sh" "ED985C9465C7AEAC85DE3D216FAD24D89E27EB2C1E482CE6595CF8E99F3D7D94" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -153,7 +153,7 @@ EOF
 
 echo_about_gqe() {
     clear
-    echo -e "GQE Emulator v0.4.1-beta\n"
+    echo -e "GQE Emulator v0.4.2-beta\n"
     echo -e "作者: ocnedkf\n"
     echo -e "GitHub: https://github.com/ocnedkf/GQE-emulator\n"
     echo -e "反馈问题: https://github.com/ocnedkf/GQE-emulator/issues\n"
@@ -179,6 +179,7 @@ gqe_display_settings() {
         2)
             read -e -p "请输入DPI值 (例如 96, 120, 144): " dpi_value
             if [[ "$dpi_value" =~ ^[0-9]{2,3}$ ]] && (( dpi_value >= 96 && dpi_value <= 240 )); then
+                cd "$HOME"
                 echo "$dpi_value" > "$GQE_DATA/config/dpi.txt"
 
                 DPI_HEX=$(printf '%08x\n' "$dpi_value")
@@ -332,7 +333,7 @@ gqe_drive_settings() {
                     echo "错误: 盘符名称不能为空..."
                     continue
                 fi
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
 
                 if [ ! -L "$link" ]; then
@@ -386,30 +387,29 @@ gqe_config_settings() {
         clear
         echo -e "1) 编辑 dxvk_settings.ini ( DXVK 配置文件 )\n2) 编辑 all_var.txt ( GQE 环境变量配置文件 )\n3) 编辑 start-gqe-v0.4.bat ( GQE Wine 启动脚本 )\n4) 返回"
         read -e -p "请输入选项 (1-4): " config_file
-        GQE_START="$HOME/storage/shared/.gqe-start"
         case "$config_file" in
             1)
-                if [ ! -f "$GQE_START/dxvk_settings.ini" ]; then
-                    touch "$GQE_START/dxvk_settings.ini"
+                if [ ! -f "$GQE_CONFIG_PATH/dxvk_settings.ini" ]; then
+                    touch "$GQE_CONFIG_PATH/dxvk_settings.ini"
                 fi
-                nano "$GQE_START/dxvk_settings.ini"
+                nano "$GQE_CONFIG_PATH/dxvk_settings.ini"
 
                 clear
                 continue
                 ;;
             2)
-                if [ ! -f "$GQE_START/all_var.txt" ]; then
+                if [ ! -f "$GQE_CONFIG_PATH/all_var.txt" ]; then
                     reinit_var
                 fi
-                nano "$GQE_START/all_var.txt"
+                nano "$GQE_CONFIG_PATH/all_var.txt"
                 clear
                 continue
                 ;;
             3)
-                if [ ! -f "$GQE_START/start-gqe-v0.4.bat" ]; then
-                    touch "$GQE_START/start-gqe-v0.4.bat"
+                if [ ! -f "$GQE_CONFIG_PATH/start-gqe-v0.4.bat" ]; then
+                    touch "$GQE_CONFIG_PATH/start-gqe-v0.4.bat"
                 fi
-                nano "$GQE_START/start-gqe-v0.4.bat"
+                nano "$GQE_CONFIG_PATH/start-gqe-v0.4.bat"
                 clear
                 continue
                 ;;
@@ -520,25 +520,113 @@ gqe_backend_settings() {
     done
 }
 
+timezone_settings() {
+    clear
+    echo_time_info
+    while true; do
+    read -p "请输入时区ID: " timezone
+    if [ -z "${timezone}" ]; then
+        echo -e "\033[31m错误: 未输入时区，请重试\033[0m"
+        continue
+    else
+        echo "${timezone}" > "$GQE_DATA/config/timezone.txt"
+        clear
+        echo "时区已保存为: ${timezone}"
+        break
+    fi
+    done
+}
+
+echo_locale_info() {
+    cat <<'EOF'
+示例语言环境...
+en_US.UTF-8    英语 (美国)
+ja_JP.UTF-8    日语 (日本)
+zh_CN.UTF-8    中文 (简体)
+ZH_TW.UTF-8    中文 (繁体)
+EOF
+}
+
+locale_settings() {
+    clear
+    echo_locale_info
+    while true; do
+    read -e -p "请输入语言环境 (例如 zh_CN.UTF-8): " gqe_locale
+    if [ -z "${gqe_locale}" ]; then
+        echo -e "\033[31m错误: 值不可为空，请重试\033[0m"
+        continue
+    else
+        echo "${gqe_locale}" > "$GQE_DATA/config/locale.txt"
+        clear
+        echo "语言环境已保存为: ${gqe_locale}"
+        break
+    fi
+    done
+}
+
+locale_and_timezone_settings() {
+    while true; do
+        clear
+        echo -e "1) 设置语言环境\n2) 设置时区\n3) 返回"
+        read -e -p "请输入选项 (1-3): " choice
+        case $choice in
+            1)
+                locale_settings
+                ;;
+            2)
+                timezone_settings
+                ;;
+            3)
+                return 1
+                ;;
+            *)
+                echo "无效选项，请重新选择。"
+                continue
+            ;;
+        esac
+    done
+}
+
+wallpaper_settings() {
+    if [ ! -f "$GQE_DATA/.wine/drive_c/wallpaper.bmp" ]; then
+        echo "未设置壁纸"
+    else
+        if sha256sum --status -c <<< "d53a15d588b5bbe6a68d737c4a3d9ca93bf7dd6b75a7d4b5c9998ecdb12baa15  $GQE_DATA/.wine/drive_c/wallpaper.bmp" >/dev/null 2>&1; then
+            echo "目前壁纸为默认壁纸"
+        else
+            echo "目前壁纸为自定义壁纸"
+        fi
+    fi
+    while true; do
+        read -e -p "请输入壁纸文件路径 (BMP 格式, 或输入 EXIT 以退出): " wallpaper_path
+        if [ "${wallpaper_path^^}" = "EXIT" ]; then
+            echo "退出壁纸设置"
+            break
+        fi
+        if [ -z "$wallpaper_path" ]; then
+            echo "错误: 路径为空，请重试或输入 EXIT 以退出"
+            continue
+        fi
+        if [ -f "$wallpaper_path" ]; then
+            cp "$wallpaper_path" "$GQE_DATA/.wine/drive_c/wallpaper.bmp"
+            echo "壁纸路径已设置为: $wallpaper_path"
+            break
+        else
+            echo "错误: 文件不存在，请重试或输入 EXIT 以退出"
+            continue
+        fi
+    done
+}
+
 # 5 其他设置
 gqe_other_settings() {
     while true; do
         clear
-        echo -e "更多设置\n\n1) 时区设置\n2) 配置设置\n3) 后端设置\n4) 壁纸设置\n5) 返回"
+        echo -e "更多设置\n\n1) 区域与时区设置\n2) 配置设置\n3) 后端设置\n4) 壁纸设置\n5) 返回"
         read -e -p "请输入选项 (1-5): " other_choice
         case $other_choice in
             1)
-                clear
-                echo_time_info
-                read -p "请输入时区ID: " timezone
-                if [ -z "${timezone}" ]; then
-                    echo -e "\033[31m错误: 未输入时区，请重试\033[0m"
-                    continue
-                else
-                    echo "${timezone}" > "$GQE_DATA/config/timezone.txt"
-                    clear
-                    echo "时区已保存为: ${timezone}"
-                fi
+                locale_and_timezone_settings
                 ;;
             2)
                 gqe_config_settings
@@ -547,34 +635,7 @@ gqe_other_settings() {
                 gqe_backend_settings
                 ;;
             4)
-                if [ ! -f "$GQE_DATA/.wine/drive_c/wallpaper.bmp" ]; then
-                    echo "未设置壁纸"
-                else
-                    if sha256sum --status -c <<< "d53a15d588b5bbe6a68d737c4a3d9ca93bf7dd6b75a7d4b5c9998ecdb12baa15  $GQE_DATA/.wine/drive_c/wallpaper.bmp" >/dev/null 2>&1; then
-                        echo "目前壁纸为默认壁纸"
-                    else
-                        echo "目前壁纸为自定义壁纸"
-                    fi
-                fi
-                while true; do
-                    read -e -p "请输入壁纸文件路径 (BMP 格式, 或输入 EXIT 以退出): " wallpaper_path
-                    if [ "${wallpaper_path^^}" = "EXIT" ]; then
-                        echo "退出壁纸设置"
-                        break
-                    fi
-                    if [ -z "$wallpaper_path" ]; then
-                        echo "错误: 路径为空，请重试或输入 EXIT 以退出"
-                        continue
-                    fi
-                    if [ -f "$wallpaper_path" ]; then
-                        cp "$wallpaper_path" "$GQE_DATA/.wine/drive_c/wallpaper.bmp"
-                        echo "壁纸路径已设置为: $wallpaper_path"
-                        break
-                    else
-                        echo "错误: 文件不存在，请重试或输入 EXIT 以退出"
-                        continue
-                    fi
-                done
+                wallpaper_settings
                 ;;
             5)
                 return 1
@@ -737,6 +798,11 @@ check_config_files() {
         echo "1024x768" > "$GQE_DATA/config/resolution.txt"
     fi
 
+    # 语言环境文件
+    if [ ! -s "$GQE_DATA/config/locale.txt" ]; then
+        echo "zh_CN.UTF-8" > "$GQE_DATA/config/locale.txt"
+    fi
+
     # 时区文件
     if [ ! -s "$GQE_DATA/config/timezone.txt" ]; then
         echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
@@ -750,6 +816,7 @@ if [ ! -d "$GQE_DATA/config" ]; then
     echo "20" > "$GQE_DATA/config/audio_delay.txt"
     echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
     echo "1024x768" > "$GQE_DATA/config/resolution.txt"
+    echo "zh_CN.UTF-8" > "$GQE_DATA/config/locale.txt"
     echo "Asia/Shanghai" > "$GQE_DATA/config/timezone.txt"
 else
     check_config_files
@@ -804,15 +871,28 @@ start_termux_x11() {
     fi
 }
 
+termux_x11_preference() {
+    local mode="$1"
+    local resolution="$2"
+    termux-x11-preference displayResolutionMode:$mode displayResolutionExact:${resolution} >/dev/null 2>&1 || echo "更改分辨率失败，可能需要自行设置"
+}
+
 change_resolution() {
     local resolution=$(cat "$GQE_DATA/config/resolution.txt")
 
-    if am start -n com.termux.x11/.MainActivity; then
-        sleep 0.8
-        termux-x11-preference displayResolutionMode:exact displayResolutionExact:${resolution} >/dev/null 2>&1 || echo "更改分辨率失败，可能需要自行设置"
-    else
+    if ! am start -W -n com.termux.x11/.MainActivity; then
         echo "自动跳转Termux-x11失败, 需确保已安装"
+        return 1
     fi
+
+    for i in 320x200 320x420 352x288 400x240 640x350 640x480 800x480 800x600 1024x768 1280x720 1280x960 1280x1024 1400x1024 1600x1200 1366x768 1680x1050 1920x1080 1920x1200 2048x1536 2560x1600 2560x2048 3840x2160 7680x4320; do
+        if [ "$resolution" = $i ]; then
+            termux_x11_preference "exact" "$resolution"
+            return 0
+        fi
+    done
+    termux_x11_preference "custom" "$resolution"
+    return 0
 }
 
 # x11vnc 转发：等 X 就绪再挂，避免 display 未就绪导致进程退出
@@ -873,7 +953,7 @@ DISPLAY=:13 \
 PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
-LC_ALL=zh_CN.UTF-8 \
+LC_ALL=$(cat "$GQE_DATA/config/locale.txt") \
 grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # 清理工作
@@ -890,4 +970,7 @@ if [ "$GQE_NO_PULSE" != "1" ]; then
     pulseaudio -k >/dev/null 2>&1
     rm -rf "$PREFIX"/tmp/pulse-*
 fi
-kill_if_running virgl_test_server
+if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
+    kill_if_running virgl_test_server
+    kill_if_running virgl_test_server_android
+fi

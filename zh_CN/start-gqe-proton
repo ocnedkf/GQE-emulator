@@ -331,7 +331,7 @@ gqe_drive_settings() {
                     echo "错误: 盘符名称不能为空..."
                     continue
                 fi
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
 
                 if [ ! -L "$link" ]; then

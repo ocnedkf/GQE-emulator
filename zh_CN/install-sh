@@ -181,7 +181,7 @@ download_file https://v6.gh-proxy.org/https://github.com/ocnedkf/GQE-emulator/re
 extract_file "字体文件" "fonts.tar.xz" "$GQE_DATA/wine/share/wine/fonts"
 
 # download and set up GQE termination script
-download_file https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/kill-gqe "41A37E47B8CF298FEBC8FC84E3D14A5619AFC31CDE35E4D3F48462162E56C070" "kill-gqe" "终止脚本"
+download_file https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/kill-gqe "C037962A84AA44002AB1251948BB238EB21AA6E20E6C26CA59D2C7F8C19B4E5B" "kill-gqe" "终止脚本"
 mv $PREFIX/tmp/kill-gqe $PREFIX/bin/kill-gqe
 chmod +x $PREFIX/bin/kill-gqe
 

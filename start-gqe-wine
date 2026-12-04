@@ -516,6 +516,16 @@ gqe_backend_settings() {
     done
 }
 
+echo_locale_info() {
+    cat <<'EOF'
+Example locales...
+en_US.UTF-8 English (United States)
+ja_JP.UTF-8 Japanese (Japan)
+zh_CN.UTF-8 Chinese (Simplified)
+ZH_TW.UTF-8 Chinese (Traditional)
+EOF
+}
+
 locale_settings() {
     clear
     echo_locale_info

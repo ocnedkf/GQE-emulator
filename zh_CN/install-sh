@@ -152,7 +152,7 @@ while true; do
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/initialization-wine-sh" \
             "ED985C9465C7AEAC85DE3D216FAD24D89E27EB2C1E482CE6595CF8E99F3D7D94" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/start-gqe-wine" \
-            "20AD263A3B750FDE77CD67043F8548ED9C133BA54B9C27D349B7ECCFE2AD3091"
+            "50B6FAF00004B001FBED636F02CD1C5D0612683AFA30F6443035B8935C0B3C4A"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -163,7 +163,7 @@ while true; do
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/initialization-proton-sh" \
             "B5065D60E63D55A58885D3277BD7560026A26E4B558AB701FEDC9B72A0F6010B" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/start-gqe-proton" \
-            "CC0D88300FB34A8903433A8118F2C4ADE4D1DE123FD6C00BBD1EF5B360CEF442"
+            "A1D2CF3FFCA39B53DA1FF464C73A794B3BEC70022E5C6673091321FF58DA9399"
         break
     else
         clear

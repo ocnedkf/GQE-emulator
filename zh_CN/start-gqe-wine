@@ -520,6 +520,16 @@ gqe_backend_settings() {
     done
 }
 
+echo_locale_info() {
+    cat <<'EOF'
+示例语言环境...
+en_US.UTF-8    英语 (美国)
+ja_JP.UTF-8    日语 (日本)
+zh_CN.UTF-8    中文 (简体)
+ZH_TW.UTF-8    中文 (繁体)
+EOF
+}
+
 timezone_settings() {
     clear
     echo_time_info
@@ -537,14 +547,21 @@ timezone_settings() {
     done
 }
 
-echo_locale_info() {
-    cat <<'EOF'
-示例语言环境...
-en_US.UTF-8    英语 (美国)
-ja_JP.UTF-8    日语 (日本)
-zh_CN.UTF-8    中文 (简体)
-ZH_TW.UTF-8    中文 (繁体)
-EOF
+timezone_settings() {
+    clear
+    echo_time_info
+    while true; do
+    read -p "请输入时区ID: " timezone
+    if [ -z "${timezone}" ]; then
+        echo -e "\033[31m错误: 未输入时区，请重试\033[0m"
+        continue
+    else
+        echo "${timezone}" > "$GQE_DATA/config/timezone.txt"
+        clear
+        echo "时区已保存为: ${timezone}"
+        break
+    fi
+    done
 }
 
 locale_settings() {

@@ -852,7 +852,11 @@ start_termux_x11() {
 termux_x11_preference() {
     local mode="$1"
     local resolution="$2"
-    termux-x11-preference displayResolutionMode:$mode displayResolutionExact:${resolution} >/dev/null 2>&1 || echo "Failed to change resolution; you may need to set it manually"
+    if [ "$mode" = "exact" ]; then
+        termux-x11-preference displayResolutionMode:$mode displayResolutionExact:${resolution} >/dev/null 2>&1 || echo "Failed to change resolution; you may need to set it manually"
+    else
+        termux-x11-preference displayResolutionMode:$mode displayResolutionCustom:${resolution} >/dev/null 2>&1 || echo "Failed to change resolution; you may need to set it manually"
+    fi
 }
 
 change_resolution() {

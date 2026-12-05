@@ -122,16 +122,16 @@ setup_gqe_scripts() {
     local start_hash="$4"
 
     # Initialization script
-    download_file "$init_url" "$init_hash" "initialization-sh" "初始化脚本"
+    download_file "$init_url" "$init_hash" "initialization-sh" "Initialization script"
     clear
-    echo -e "正在初始化 Wine...\n"
+    echo -e "Initializing Wine...\n"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh
     judge_init_error
 
     # Startup script
-    download_file "$start_url" "$start_hash" "start-gqe" "启动脚本"
+    download_file "$start_url" "$start_hash" "start-gqe" "Startup script"
     mv "$PREFIX/tmp/start-gqe" "$PREFIX/bin/start-gqe"
     chmod +x "$PREFIX/bin/start-gqe"
 }

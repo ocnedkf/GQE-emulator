@@ -526,6 +526,23 @@ ZH_TW.UTF-8 Chinese (Traditional)
 EOF
 }
 
+timezone_settings() {
+    clear
+    echo_time_info
+    while true; do
+    read -p "Enter timezone ID: " timezone
+    if [ -z "${timezone}" ]; then
+        echo -e "\033[31mError: No timezone entered, please try again\033[0m"
+        continue
+    else
+        echo "${timezone}" > "$GQE_DATA/config/timezone.txt"
+        clear
+        echo "Timezone saved as: ${timezone}"
+        break
+    fi
+    done
+}
+
 locale_settings() {
     clear
     echo_locale_info

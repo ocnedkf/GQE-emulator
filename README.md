@@ -118,7 +118,8 @@ curl -s -o u https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v
 - [DXVK-GPLASYNC](https://gitlab.com/Ph42oN/dxvk-gplasync)
 - [InputBridge](https://inputbridge.net/)
 - [Mesa](https://gitlab.freedesktop.org/mesa/mesa/) - MIT License for most code; component and file licenses vary.
-- [Mesa-Turnip (Custom)](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-25.1.0-Devel (Custom)](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-26.3.0-Devel](https://github.com/ocnedkf/Turnip-Build)
 - [Mesa-VirGL (Custom)](https://github.com/alexvorxx/Mesa-VirGL)
 - [Proton-Wine (Custom)](https://github.com/ocnedkf/proton-wine-custom) - GNU LGPL v2.1 or later
 - [Termux-APP](https://github.com/termux/termux-app) - GPL-3.0-only, with stated exceptions for bundled libraries

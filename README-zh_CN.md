@@ -94,7 +94,9 @@ curl -s -o u https://gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-
 
 - [Mesa](https://gitlab.freedesktop.org/mesa/mesa/)
 
-- [Mesa-Turnip](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-25.1.0-Devel](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+  
+- [Mesa-Turnip-26.3.0-Devel](https://github.com/ocnedkf/Turnip-Build)
 
 - [Mesa-VirGL](https://github.com/alexvorxx/Mesa-VirGL)
 

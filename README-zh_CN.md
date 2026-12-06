@@ -89,7 +89,9 @@ curl -s -o u https://gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-
 
 - [Mesa](https://gitlab.freedesktop.org/mesa/mesa/) - 大部分代码采用 MIT 许可证；不同组件和文件的许可证可能有所不同。
 
-- [Mesa-Turnip（自定义）](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-25.1.0-Devel (自定义)](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+
+- [Mesa-Turnip-26.3.0-Devel](https://github.com/ocnedkf/Turnip-Build)
 
 - [Mesa-VirGL（自定义）](https://github.com/alexvorxx/Mesa-VirGL)
 

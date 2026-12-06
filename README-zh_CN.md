@@ -115,7 +115,8 @@ curl -s -o u https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/G
 - [DXVK-GPLASYNC](https://gitlab.com/Ph42oN/dxvk-gplasync)
 - [InputBridge](https://inputbridge.net/)
 - [Mesa](https://gitlab.freedesktop.org/mesa/mesa/) - 大部分代码使用 MIT License；具体组件和文件的许可证有所不同。
-- [Mesa-Turnip（定制版）](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-25.1.0-Devel (定制版)](https://github.com/K11MCH1/WinlatorTurnipDrivers)
+- [Mesa-Turnip-26.3.0-Devel](https://github.com/ocnedkf/Turnip-Build)
 - [Mesa-VirGL（定制版）](https://github.com/alexvorxx/Mesa-VirGL)
 - [Proton-Wine（定制版）](https://github.com/ocnedkf/proton-wine-custom) - GNU LGPL v2.1 或更高版本
 - [Termux-APP](https://github.com/termux/termux-app) - GPL-3.0-only（捆绑库具有特别说明）

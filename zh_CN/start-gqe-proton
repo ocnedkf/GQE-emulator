@@ -723,6 +723,7 @@ fix_wine_prefix() {
         exit 1
     fi
     rm -rf "$TMPDIR/.gqe-wine"
+}
 
 for arg in "$@"; do
     case $arg in

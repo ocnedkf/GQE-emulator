@@ -73,7 +73,7 @@ sleep 1
 
 echo -e "Please grant storage permissions\n"
 echo -e "If already granted, this can be ignored\n"
-termux-setup-storage >/dev/null 2>&1 & sleep 0
+termux-setup-storage >/dev/null 2>&1 &
 PID=$!
 wait $PID
 if [ ! -e "$HOME/storage" ]; then

@@ -2,7 +2,7 @@
 <!-- cspell:disable -->
 
 > [!NOTE]
-> 当前为 v0.4.2-beta 频道
+> 当前为 v0.4.3-beta 频道
 
 > [!WARNING]
 > 当前模拟器仍处于测试阶段，可能存在尚未发现的错误。如有不便，我们深表歉意，并感谢你的理解与支持。
@@ -20,7 +20,7 @@ GQE 是一款用于在 Android ARM64 设备上运行 Windows x86_64 程序的模
 在 Termux 中执行以下命令，并确保使用 64 位版本。
 
 ```bash
-curl -s -o g https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/install-sh && chmod +x g && ./g
+curl -s -o g https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/install-sh && chmod +x g && ./g
 ```
 
 # 启动 GQE
@@ -48,7 +48,7 @@ kill-gqe
 
 菜单提供以下选项：
 
-- **显示：** 选择预设分辨率，或使用 `宽度x高度` 格式输入自定义分辨率。也可以设置 DPI 值。如果分辨率为空或无效，GQE 会回退到 `1024x768`；无效的 DPI 值会被忽略。
+- **显示：** 选择预设分辨率，或使用 `宽度x高度` 格式输入自定义分辨率。也可以设置 DPI 值。如果分辨率为空或无效，GQE 会回退到 `1024x768`；无效的 DPI 值会被忽略；另外，还可调整此版本新加入的帧数设置，可自定义显示的帧数上限，最大为600。
 - **音频：** 输入并保存音频延迟，单位为毫秒。
 - **Wine：** 配置 DLL 替代规则或查看 Wine 信息。
 - **盘符：** 添加、删除或查看盘符映射。
@@ -92,7 +92,7 @@ kill-gqe
 执行：
 
 ```bash
-curl -s -o u https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/zh_CN/uninstall-gqe && chmod +x u && ./u
+curl -s -o u https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/uninstall-gqe && chmod +x u && ./u
 ```
 
 > [!WARNING]

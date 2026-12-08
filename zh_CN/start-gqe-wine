@@ -703,6 +703,7 @@ gqe_settings_menu() {
     done
 }
 
+export TMPDIR="$PREFIX/tmp"
 fix_wine_prefix() {
     read -e -p "你确定要尝试修复 Wine前缀? [y/n] " response
     if [ "$response" != "y" ]; then

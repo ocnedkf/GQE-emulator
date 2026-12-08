@@ -865,7 +865,7 @@ start_termux_x11() {
     fi
 
     kill_if_running termux-x11
-    termux-x11 "$DISPLAY" "$GQE_FPS_PARAMETER" "$GQE_DPI_PARAMETER" >/dev/null 2>&1 &
+    termux-x11 "$DISPLAY" $GQE_FPS_PARAMETER $GQE_DPI_PARAMETER >/dev/null 2>&1 &
 }
 
 termux_x11_preference() {

@@ -705,16 +705,16 @@ fix_wine_prefix() {
     if [ ! -d "$WINEPREFIX/drive_c/windows" ]; then
         reinit
     fi
-    rm -rf "$HOME/.gqe-wine"
-    if ! env WINEPREFIX="$HOME/.gqe-wine" grun "$BOX64" wine wineboot -i >/dev/null 2>&1; then
+    rm -rf "$TMPDIR/.gqe-wine"
+    if ! env WINEPREFIX="$TMPDIR/.gqe-wine" grun "$BOX64" wine wineboot -i >/dev/null 2>&1; then
         echo "Failed to initialize the Wine prefix"
         exit 1
     fi
-    if ! cp -a "$HOME/.gqe-wine/drive_c/." "$GQE_DATA/.wine/drive_c/"; then
-        echo "Failed to copy the repaired files; the temporary prefix has been kept at $HOME/.gqe-wine"
+    if ! cp -a "$TMPDIR/.gqe-wine/drive_c/." "$GQE_DATA/.wine/drive_c/"; then
+        echo "Failed to copy the repaired files; the temporary prefix has been kept at $TMPDIR/.gqe-wine"
         exit 1
     fi
-    rm -rf "$HOME/.gqe-wine"
+    rm -rf "$TMPDIR/.gqe-wine"
     echo "Done"
     exit 0
 }

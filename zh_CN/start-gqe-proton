@@ -809,7 +809,7 @@ check_config_files() {
         fi
     fi
 
-    if ! [[ $res_val =~ ^[0-9]+[xX][0-9]+$ ]]; then
+    if ! [[ "$resolution" =~ ^[0-9]+[xX][0-9]+$ ]]; then
         echo "1024x768" > "$GQE_SETTINGS_CONFIG_PATH/resolution.txt"
     fi
 }

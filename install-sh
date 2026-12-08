@@ -151,7 +151,7 @@ while true; do
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-wine-sh" \
             "E4DCF515FC219AFA607A7D2FD7CE68A21C115F98DF4F78031C079228AB6C2195" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/start-gqe-wine" \
-            "69A813AE232ECAEEC69B22617E6372864CC361E63EAA316B49D690E93478E38F"
+            "2B2D2BB17A1A48FC4AB8EF11E8F7E3659C78F2C0356E15560D9FFAADB4C4AC7A"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -162,7 +162,7 @@ while true; do
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-proton-sh" \
             "35D1BB8743162A6C3FC7B4C619F7D570BBA5B2A6E27D4AC92BB81503701B0532" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/start-gqe-proton" \
-            "74386BD932B526ECD268575DF4958CE8005D03447EDE37CC3348586BCC65989A"
+            "072FEE3B342F32F238E8A4D1FD9C8F12CEB979F9C311C05E31CB24DD8F8FBE3B"
         break
     else
         clear

@@ -73,7 +73,7 @@ sleep 1
 
 echo -e "请授予存储权限\n"
 echo -e "若已授权可忽略\n"
-termux-setup-storage >/dev/null 2>&1 & sleep 0
+termux-setup-storage >/dev/null 2>&1 &
 PID=$!
 wait $PID
 if [ ! -e $HOME/storage ]; then
@@ -150,9 +150,9 @@ while true; do
 
         setup_gqe_scripts \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/initialization-wine-sh" \
-            "5C5224252C06B8B10DADCE9E617CDA96E03F8C054F08934BB31B84F76A9E4394" \
+            "F64EF6B5BBE42E9CEA961AB2E00A0898D80F3AF4635DF327DD93110D40D18573" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/start-gqe-wine" \
-            "41A3A42F6B83DD297C80C2FC51CB1D56FBA226C995BA22F7FF7923DF765A3DA1"
+            "F4984DC0D1EE67418F1D16048B545F2C65452E1F6156F6EB74C180A971D5FA1E"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -161,9 +161,9 @@ while true; do
 
         setup_gqe_scripts \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/initialization-proton-sh" \
-            "74577787388879A35E6518686C263542456FEE25182E067BF34F73B3E29889D3" \
+            "6028DC4FE9875B10BBF79EF2059106E2DB8EC0A56B8AD3FAECE21C02BCBC08A0" \
             "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/zh_CN/start-gqe-proton" \
-            "DB44262320022F96A28F0BE10B46B3DAAC7D030D62A8E4B2F28C28383E8B85C4"
+            "959E3DC948B9FF6F1D666C3282770685D6391151A9E0E463D1539D9744A2A9A0"
         break
     else
         clear

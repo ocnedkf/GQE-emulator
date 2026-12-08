@@ -19,7 +19,7 @@ export DISPLAY=:13
 export MESA_DEBUG=1
 export PREFIX="/data/data/com.termux/files/usr"
 export BOX64_PATH="${GQE_DATA}/wine/bin:${GQE_DATA}/box64/bin:${PREFIX}/glibc/bin"
-export BOX64_LD_LIBRARY_PATH="${WINEPREFIX}/lib:${GQE_DATA}/lib:${GQE_DATA}/box64/lib/box64-x86_64-linux-gnu"
+export BOX64_LD_LIBRARY_PATH="${WINEPREFIX}/lib:${GQE_DATA}/lib:${GQE_DATA}/box64/lib/box64-x86_64-linux-gnu:${GQE_DATA}/lib/gstreamer-1.0"
 export BOX64="${GQE_DATA}/box64/bin/box64"
 export GALLIUM_HUD=simple,fps
 EOF
@@ -41,140 +41,28 @@ EOF
 }
 
 dll_overrides(){
-  cat << EOF
-Windows Registry Editor Version 5.00
+  echo -e "Windows Registry Editor Version 5.00\n" > dllsetting.reg
+  echo "[HKEY_CURRENT_USER\Software\Wine\DllOverrides]" >> dllsetting.reg
+  for dll_name in atl100 d3d10 d3d10_1 d3d10core d3d11 d3d12 d3d12core d3d8 d3d9 d3dcompiler_33 d3dcompiler_34 d3dcompiler_35 d3dcompiler_36 d3dcompiler_37 d3dcompiler_38 d3dcompiler_39 d3dcompiler_40 d3dcompiler_41 d3dcompiler_42 d3dcompiler_43 d3dcompiler_46 d3dcompiler_47 d3dcsx_42 d3dcsx_43 d3dx10 d3dx10_33 d3dx10_34 d3dx10_35 d3dx10_36 d3dx10_37 d3dx10_38 d3dx10_39 d3dx10_40 d3dx10_41 d3dx10_42 d3dx10_43 d3dx11_42 d3dx11_43 d3dx9_24 d3dx9_25 d3dx9_26 d3dx9_27 d3dx9_28 d3dx9_29 d3dx9_30 d3dx9_31 d3dx9_32 d3dx9_33 d3dx9_34 d3dx9_35 d3dx9_36 d3dx9_37 d3dx9_38 d3dx9_39 d3dx9_40 d3dx9_41 d3dx9_42 d3dx9_43 ddraw dinput dinput8 dmband dmcompos dmime dmloader dmscript dmstyle dmsynth dmusic dmusic32 dsound dswave dxgi mfc42 msvcp100 msvcr100 vcomp100 wined3d wmadmod wmasf wmvcore wmvdecod x3daudio1_0 x3daudio1_1 x3daudio1_2 x3daudio1_3 x3daudio1_4 x3daudio1_5 x3daudio1_6 x3daudio1_7 xactengine2_0 xactengine2_1 xactengine2_10 xactengine2_2 xactengine2_3 xactengine2_4 xactengine2_5 xactengine2_6 xactengine2_7 xactengine2_8 xactengine2_9 xactengine3_0 xactengine3_1 xactengine3_2 xactengine3_3 xactengine3_4 xactengine3_5 xactengine3_6 xactengine3_7 xapofx1_0 xapofx1_1 xapofx1_2 xapofx1_3 xapofx1_4 xapofx1_5 xaudio2_0 xaudio2_1 xaudio2_2 xaudio2_3 xaudio2_4 xaudio2_5 xaudio2_6 xaudio2_7 xinput1_1 xinput1_2 xinput1_3 xinput1_4 xinput9_1_0 xinputuap; do
+    echo "\"$dll_name\"=\"native,builtin\"" >> dllsetting.reg
+  done
+}
 
-[HKEY_CURRENT_USER\Software\Wine\DllOverrides]
-"atl100"="native,builtin"
-"d3d10"="native,builtin"
-"d3d10_1"="native,builtin"
-"d3d10core"="native,builtin"
-"d3d11"="native,builtin"
-"d3d12"="native,builtin"
-"d3d12core"="native,builtin"
-"d3d8"="native,builtin"
-"d3d9"="native,builtin"
-"d3dcompiler_33"="native,builtin"
-"d3dcompiler_34"="native,builtin"
-"d3dcompiler_35"="native,builtin"
-"d3dcompiler_36"="native,builtin"
-"d3dcompiler_37"="native,builtin"
-"d3dcompiler_38"="native,builtin"
-"d3dcompiler_39"="native,builtin"
-"d3dcompiler_40"="native,builtin"
-"d3dcompiler_41"="native,builtin"
-"d3dcompiler_42"="native,builtin"
-"d3dcompiler_43"="native,builtin"
-"d3dcompiler_46"="native,builtin"
-"d3dcompiler_47"="native,builtin"
-"d3dcsx_42"="native,builtin"
-"d3dcsx_43"="native,builtin"
-"d3dx10"="native,builtin"
-"d3dx10_33"="native,builtin"
-"d3dx10_34"="native,builtin"
-"d3dx10_35"="native,builtin"
-"d3dx10_36"="native,builtin"
-"d3dx10_37"="native,builtin"
-"d3dx10_38"="native,builtin"
-"d3dx10_39"="native,builtin"
-"d3dx10_40"="native,builtin"
-"d3dx10_41"="native,builtin"
-"d3dx10_42"="native,builtin"
-"d3dx10_43"="native,builtin"
-"d3dx11_42"="native,builtin"
-"d3dx11_43"="native,builtin"
-"d3dx9_24"="native,builtin"
-"d3dx9_25"="native,builtin"
-"d3dx9_26"="native,builtin"
-"d3dx9_27"="native,builtin"
-"d3dx9_28"="native,builtin"
-"d3dx9_29"="native,builtin"
-"d3dx9_30"="native,builtin"
-"d3dx9_31"="native,builtin"
-"d3dx9_32"="native,builtin"
-"d3dx9_33"="native,builtin"
-"d3dx9_34"="native,builtin"
-"d3dx9_35"="native,builtin"
-"d3dx9_36"="native,builtin"
-"d3dx9_37"="native,builtin"
-"d3dx9_38"="native,builtin"
-"d3dx9_39"="native,builtin"
-"d3dx9_40"="native,builtin"
-"d3dx9_41"="native,builtin"
-"d3dx9_42"="native,builtin"
-"d3dx9_43"="native,builtin"
-"ddraw"="native,builtin"
-"dinput"="builtin,native"
-"dinput8"="builtin,native"
-"dmband"="native,builtin"
-"dmcompos"="native,builtin"
-"dmime"="native,builtin"
-"dmloader"="native,builtin"
-"dmscript"="native,builtin"
-"dmstyle"="native,builtin"
-"dmsynth"="native,builtin"
-"dmusic"="native,builtin"
-"dmusic32"="native,builtin"
-"dsound"="native,builtin"
-"dswave"="native,builtin"
-"dxgi"="native,builtin"
-"mfc42.dll"="native,builtin"
-"msvcp100"="native,builtin"
-"msvcr100"="native,builtin"
-"vcomp100"="native,builtin"
-"wined3d"="native,builtin"
-"wmadmod"="native,builtin"
-"wmasf"="native,builtin"
-"wmvcore"="native,builtin"
-"wmvdecod"="native,builtin"
-"x3daudio1_0"="native,builtin"
-"x3daudio1_1"="native,builtin"
-"x3daudio1_2"="native,builtin"
-"x3daudio1_3"="native,builtin"
-"x3daudio1_4"="native,builtin"
-"x3daudio1_5"="native,builtin"
-"x3daudio1_6"="native,builtin"
-"x3daudio1_7"="native,builtin"
-"xactengine2_0"="native,builtin"
-"xactengine2_1"="native,builtin"
-"xactengine2_10"="native,builtin"
-"xactengine2_2"="native,builtin"
-"xactengine2_3"="native,builtin"
-"xactengine2_4"="native,builtin"
-"xactengine2_5"="native,builtin"
-"xactengine2_6"="native,builtin"
-"xactengine2_7"="native,builtin"
-"xactengine2_8"="native,builtin"
-"xactengine2_9"="native,builtin"
-"xactengine3_0"="native,builtin"
-"xactengine3_1"="native,builtin"
-"xactengine3_2"="native,builtin"
-"xactengine3_3"="native,builtin"
-"xactengine3_4"="native,builtin"
-"xactengine3_5"="native,builtin"
-"xactengine3_6"="native,builtin"
-"xactengine3_7"="native,builtin"
-"xapofx1_0"="native,builtin"
-"xapofx1_1"="native,builtin"
-"xapofx1_2"="native,builtin"
-"xapofx1_3"="native,builtin"
-"xapofx1_4"="native,builtin"
-"xapofx1_5"="native,builtin"
-"xaudio2_0"="native,builtin"
-"xaudio2_1"="native,builtin"
-"xaudio2_2"="native,builtin"
-"xaudio2_3"="native,builtin"
-"xaudio2_4"="native,builtin"
-"xaudio2_5"="native,builtin"
-"xaudio2_6"="native,builtin"
-"xaudio2_7"="native,builtin"
-"xinput1_1"="builtin,native"
-"xinput1_2"="builtin,native"
-"xinput1_3"="builtin,native"
-"xinput1_4"="builtin,native"
-"xinput9_1_0"="builtin,native"
-"xinputuap"="builtin,native"
-EOF
+setup_config_file() {
+  local file_list=(mesa_var.txt mesa_var_v.txt mesa_var_f.txt all_var.txt dxvk_settings.ini)
+  local content_list=(virpipe "" "" all_var "dxvk.hud = 1")
+  local settings_file_list=(dpi audio_delay virgl_backend resolution locale timezone fps)
+  local settings_content_list=(default 20 virglrenderer 1024x768 C.UTF-8 Etc/UTC 0)
+  local GQE_CONFIG_PATH="$HOME/storage/shared/.gqe-start"
+  local GQE_SETTINGS_CONFIG_PATH="$GQE_DATA/config"
+
+  mkdir -p "$GQE_SETTINGS_CONFIG_PATH" "$GQE_CONFIG_PATH"
+  for i in "${!settings_file_list[@]}"; do
+    echo "${settings_content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${settings_file_list[$i]}"
+  done
+  for i in "${!file_list[@]}"; do
+    echo "${content_list[$i]}" > "$GQE_CONFIG_PATH/${file_list[$i]}"
+  done
 }
 
 rm -rf $WINEPREFIX
@@ -205,7 +93,7 @@ download_file https://github.com/ocnedkf/GQE-emulator/releases/download/v0.1-bet
 mv $PREFIX/tmp/mfc42.dll $WINEPREFIX/drive_c/windows/syswow64/mfc42.dll
 
 echo -e "\nSetting DLL overrides...\n"
-dll_overrides > dllsetting.reg
+dll_overrides
 echo "regedit /s Z:\\home\\dllsetting.reg" > set.bat
 grun $BOX64 wine regedit "$(realpath dllsetting.reg)" >/dev/null 2>&1
 rm -f dllsetting.reg
@@ -225,18 +113,7 @@ grun $BOX64 wine Z://home//set.bat >/dev/null 2>&1
 rm -f wallpapersetting.reg set.bat
 
 echo -e "Creating configuration files...\n"
-GQE_CONFIG_PATH="$HOME/storage/shared/.gqe-start"
-touch "$GQE_CONFIG_PATH"/{mesa_var_v.txt,mesa_var_f.txt}
-var_all > $GQE_CONFIG_PATH/all_var.txt
-echo "dxvk.hud = 1" > $GQE_CONFIG_PATH/dxvk_settings.ini
-echo "virpipe" > $GQE_CONFIG_PATH/mesa_var.txt
-
-mkdir -p "$GQE_DATA"/config
-echo "virglrenderer" > "$GQE_DATA"/config/virgl_backend.txt
-echo "default" > "$GQE_DATA"/config/dpi.txt
-echo "20" > "$GQE_DATA/config/audio_delay.txt"
-echo "C.UTF-8" > "$GQE_DATA/config/locale.txt"
-echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
+setup_config_file
 
 
 echo "Configuration Completed"

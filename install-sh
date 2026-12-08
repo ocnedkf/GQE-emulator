@@ -73,7 +73,7 @@ sleep 1
 
 echo -e "Please grant storage permissions\n"
 echo -e "If already granted, this can be ignored\n"
-termux-setup-storage >/dev/null 2>&1 & sleep 0
+termux-setup-storage >/dev/null 2>&1 &
 PID=$!
 wait $PID
 if [ ! -e "$HOME/storage" ]; then
@@ -149,9 +149,9 @@ while true; do
     
         setup_gqe_scripts \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-wine-sh" \
-            "E4DCF515FC219AFA607A7D2FD7CE68A21C115F98DF4F78031C079228AB6C2195" \
+            "4116E0C72A1FDF80ED5833AADA1176C4953FD9EB9F70A1CBD75BE392174827FB" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/start-gqe-wine" \
-            "6313E2D4665AA4F4B16E42658BFAE473E1ECBE49124D3D5315AF39F9D451BDB6"
+            "5E9830ACDB4BB056950B5C605192E91D4E3DF548CBFF7F985D1A575766BF52EA"
         break
     elif [ "$gqe" = "2" ]; then
         # download and extract proton-wine
@@ -160,9 +160,9 @@ while true; do
         
         setup_gqe_scripts \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-proton-sh" \
-            "35D1BB8743162A6C3FC7B4C619F7D570BBA5B2A6E27D4AC92BB81503701B0532" \
+            "BCE61682DD0877669C00703599892F0FCD400C65140C847EB1932901907642CB" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/start-gqe-proton" \
-            "8B1D2D63A362912FEE6A41586FDF423EB31B75FD0561F725EEBCCC1FCB1182B2"
+            "5A33239B3973D3C88B9D096B1CC3E54FF5AAD4ACADC9493BA24D776E3FA7E746"
         break
     else
         clear

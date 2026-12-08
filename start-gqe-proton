@@ -52,12 +52,12 @@ GQE-emulator by ocnedkf
 
 GQE-emulator is an emulator for running Windows x86_64 programs
 
-For details, see: https://github.com/ocnedkf/GQE-emulator/tree/v0.4.2-beta
+For details, see: https://github.com/ocnedkf/GQE-emulator/tree/v0.4.3-beta
 EOF
 }
 
 show_version() {
-    echo "v0.4.2-beta"
+    echo "v0.4.3-beta"
 }
 
 show_help() {
@@ -79,7 +79,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/initialization-proton-sh" "B7FD514DB22167BD3DEAF7DD473B8F56C8E8710DCFEC7C2A991C88F60AE9C7A2" "initialization-sh" "initialization script"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-proton-sh" "35D1BB8743162A6C3FC7B4C619F7D570BBA5B2A6E27D4AC92BB81503701B0532" "initialization-sh" "initialization script"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -147,21 +147,22 @@ Asia/Tokyo       Tokyo, Japan (UTC+9)
 Europe/London    London
 America/New_York New York
 Etc/UTC          UTC (standard zero-offset time zone)
-Region/City        custom time zone ID
+Region/City      custom time zone ID
 EOF
 }
 
 echo_about_gqe() {
     clear
-    echo -e "GQE Emulator v0.4.2-beta\n"
+    echo -e "GQE Emulator v0.4.3-beta\n"
     echo -e "Author: ocnedkf\n"
     echo -e "GitHub: https://github.com/ocnedkf/GQE-emulator\n"
     echo -e "Report issues: https://github.com/ocnedkf/GQE-emulator/issues\n"
 }
 
+export GQE_SETTINGS_CONFIG_PATH="$GQE_DATA/config"
 # 1 Display settings
 gqe_display_settings() {
-    echo -e "1) Resolution settings\n2) DPI settings\n3) Back"
+    echo -e "1) Resolution settings\n2) DPI settings\n3) Frame Rate Settings\n4) Back"
     read -e -p "Enter an option (1-3): " display_choice
     case $display_choice in
         1)
@@ -169,7 +170,7 @@ gqe_display_settings() {
             echo -e "Preset resolutions:\n\n1) 320x200\n2) 320x420\n3) 352x288\n4) 400x240\n5) 640x350\n6) 640x480 (recommended)\n7) 800x480\n8) 800x600 (recommended)\n9) 1024x768 (recommended)\n10) 1280x720 (recommended)\n11) 1280x960 (recommended)\n12) 1280x1024 (recommended)\n13) 1400x1024\n14) 1600x1200 (recommended)\n15) 1366x768\n16) 1680x1050 (recommended)\n17) 1920x1080 (recommended)\n18) 1920x1200\n19) 2048x1536\n20) 2560x1600 (recommended)\n21) 2560x2048\n22) 3840x2160 (recommended)\n23) 7680x4320"
             read -e -p "Enter a resolution: " resolution_choice
             if [[ "$resolution_choice" =~ ^[0-9]+[xX][0-9]+$ ]]; then
-                echo "$resolution_choice" > "$GQE_DATA/config/resolution.txt"
+                echo "$resolution_choice" > "$GQE_SETTINGS_CONFIG_PATH/resolution.txt"
                 echo "Resolution saved as: $resolution_choice"
             else
                 echo "Invalid resolution format; use 'width x height' format, e.g. 1920x1080"
@@ -180,7 +181,7 @@ gqe_display_settings() {
             read -e -p "Enter the DPI value (e.g. 96, 120, 144): " dpi_value
             cd "$HOME"
             if [[ "$dpi_value" =~ ^[0-9]{2,3}$ ]] && (( dpi_value >= 96 && dpi_value <= 240 )); then
-                echo "$dpi_value" > "$GQE_DATA/config/dpi.txt"
+                echo "$dpi_value" > "$GQE_SETTINGS_CONFIG_PATH/dpi.txt"
 
                 DPI_HEX=$(printf '%08x\n' "$dpi_value")
                 echo "Windows Registry Editor Version 5.00" > dpiset.reg
@@ -197,7 +198,17 @@ gqe_display_settings() {
             # Add DPI-setting code here
             ;;
         3)
-            return 1
+            read -e -p "Enter FPS value (e.g. 30, 60, 120, maximum is 600; or type EXIT to quit): " fps_value
+            if [[ "${fps_value^^}" = "EXIT" ]]; then
+                echo "Exit FPS configuration"
+                return 0
+            fi
+            if [[ "$fps_value" =~ ^[0-9]+$ ]] && (( fps_value >= 1 && fps_value <= 600 )); then
+                echo "$fps_value" > "$GQE_DATA/config/fps.txt"
+                echo "FPS saved as: $fps_value"
+            else
+                echo "Invalid FPS value, please enter an integer between 1 and 600"
+            fi
             ;;
         *)
             echo "Invalid option; please select again."
@@ -213,7 +224,7 @@ gqe_audio_settings() {
         1)
             read -e -p "Enter the audio latency (ms): " audio_delay
             if [[ "$audio_delay" =~ ^[0-9]+$ ]]; then
-                echo "$audio_delay" > "$GQE_DATA/config/audio_delay.txt"
+                echo "$audio_delay" > "$GQE_SETTINGS_CONFIG_PATH/audio_delay.txt"
                 echo "Audio delay saved as: $audio_delay ms"
             else
                 echo "Invalid audio delay; enter a positive integer"
@@ -474,7 +485,7 @@ gqe_backend_settings() {
                                     break
                                 fi
                             fi
-                            echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
+                            echo "virglrenderer" > "$GQE_SETTINGS_CONFIG_PATH/virgl_backend.txt"
                             echo "Switched successfully"
                             break
                             ;;
@@ -492,7 +503,7 @@ gqe_backend_settings() {
                                     break
                                 fi
                             fi
-                            echo "virglrenderer_android" > "$GQE_DATA/config/virgl_backend.txt"
+                            echo "virglrenderer_android" > "$GQE_SETTINGS_CONFIG_PATH/virgl_backend.txt"
                             echo "Switched successfully"
                             break
                             ;;
@@ -552,7 +563,7 @@ locale_settings() {
             echo -e "\\033[31mError: The value cannot be empty. Please try again.\\033[0m"
             continue
         else
-            echo "${gqe_locale}" > "$GQE_DATA/config/locale.txt"
+            echo "${gqe_locale}" > "$GQE_SETTINGS_CONFIG_PATH/locale.txt"
             clear
             echo "Locale saved as: ${gqe_locale}"
             break
@@ -684,6 +695,30 @@ gqe_settings_menu() {
     done
 }
 
+fix_wine_prefix() {
+    read -e -p "Are you sure you want to try to repair the Wine prefix? [y/n] " response
+    if [ "$response" != "y" ]; then
+        echo "exit"
+        exit 1
+    fi
+
+    if [ ! -d "$WINEPREFIX/drive_c/windows" ]; then
+        reinit
+    fi
+    rm -rf "$HOME/.gqe-wine"
+    if ! env WINEPREFIX="$HOME/.gqe-wine" grun "$BOX64" wine wineboot -i >/dev/null 2>&1; then
+        echo "Failed to initialize the Wine prefix"
+        exit 1
+    fi
+    if ! cp -a "$HOME/.gqe-wine/drive_c/." "$GQE_DATA/.wine/drive_c/"; then
+        echo "Failed to copy the repaired files; the temporary prefix has been kept at $HOME/.gqe-wine"
+        exit 1
+    fi
+    rm -rf "$HOME/.gqe-wine"
+    echo "Done"
+    exit 0
+}
+
 for arg in "$@"; do
     case $arg in
         -v | --version)
@@ -695,29 +730,7 @@ for arg in "$@"; do
             exit 0
             ;;
         -f | --fix)
-            echo "Are you sure you want to try to repair the Wine prefix? [y/n]"
-            read -e -r response
-            if [ "$response" != "y" ]; then
-                echo "exit"
-                exit 1
-            fi
-
-            if [ ! -d "$WINEPREFIX/drive_c/windows" ]; then
-                reinit
-            fi
-            rm -rf "$HOME/.gqe-wine"
-            if ! env WINEPREFIX="$HOME/.gqe-wine" grun "$BOX64" wine wineboot -i >/dev/null 2>&1; then
-                echo "Failed to initialize the Wine prefix"
-                exit 1
-            fi
-            mkdir -p "$GQE_DATA/.wine/drive_c"
-            if ! cp -a "$HOME/.gqe-wine/drive_c/." "$GQE_DATA/.wine/drive_c/"; then
-                echo "Failed to copy the repaired files; the temporary prefix has been kept at $HOME/.gqe-wine"
-                exit 1
-            fi
-            rm -rf "$HOME/.gqe-wine"
-            echo "Done"
-            exit 0
+            fix_wine_prefix
             ;;
         -na | --no-audio)
             GQE_NO_PULSE=1
@@ -764,58 +777,35 @@ for arg in "$@"; do
 done
 
 check_config_files() {
-    # DPI file
-    dpi_value=$(cat "$GQE_DATA/config/dpi.txt" 2>/dev/null || echo "default")
-    if [ ! -s "$GQE_DATA/config/dpi.txt" ] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
-        echo "default" > "$GQE_DATA/config/dpi.txt"
-    fi
-    if [ "$(cat "$GQE_DATA/config/dpi.txt")" = "default" ]; then
-        GQE_NO_DPI=1
+    local file_list=(dpi audio_delay virgl_backend resolution locale timezone fps)
+    local content_list=(default 20 virglrenderer 1024x768 C.UTF-8 Etc/UTC 0)
+    local dpi_value=$(cat "$GQE_SETTINGS_CONFIG_PATH/dpi.txt")
+    local resolution=$(cat "$GQE_SETTINGS_CONFIG_PATH/resolution.txt")
+
+    if [ ! -d "$GQE_SETTINGS_CONFIG_PATH" ]; then
+        echo -e "\033[31mError: Configuration folder is corrupted!\nAll settings will be reset to default\033[0m"
+        mkdir -p "$GQE_SETTINGS_CONFIG_PATH"
+        for i in "${!file_list[@]}"; do
+            echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+        done
     else
-        GQE_DISPLAY_DPI=$(cat "$GQE_DATA/config/dpi.txt")
+        for i in "${!file_list[@]}"; do
+            if [ ! -s "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}.txt" ]; then
+                echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+            fi
+        done
     fi
 
-    # Audio delay file
-    if [ ! -s "$GQE_DATA/config/audio_delay.txt" ]; then
-        echo "20" > "$GQE_DATA/config/audio_delay.txt"
+    if [ "$dpi_value" != "default" ]; then
+        if ! [[ "$dpi_value" =~ ^[0-9]{2,3}$ ]] || ! (( dpi_value >= 96 && dpi_value <= 240 )); then
+            echo "default" > "$GQE_SETTINGS_CONFIG_PATH/dpi.txt"
+        fi
     fi
 
-    # Backend file
-    if [ ! -s "$GQE_DATA/config/virgl_backend.txt" ]; then
-        echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
-    fi
-
-    # Resolution file
-    if [ ! -s "$GQE_DATA/config/resolution.txt" ]; then
-        echo "1024x768" > "$GQE_DATA/config/resolution.txt"
-    fi
-    if [[ ! "$(cat $GQE_DATA/config/resolution.txt)" =~ ^[0-9]+[xX][0-9]+$ ]]; then
-        echo "1024x768" > "$GQE_DATA/config/resolution.txt"
-    fi
-    
-    # locale file
-    if [ ! -s "$GQE_DATA/config/locale.txt" ]; then
-        echo "C.UTF-8" > "$GQE_DATA/config/locale.txt"
-    fi
-
-    # Timezone file
-    if [ ! -s "$GQE_DATA/config/timezone.txt" ]; then
-        echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
+    if ! [[ $res_val =~ ^[0-9]+[xX][0-9]+$ ]]; then
+        echo "1024x768" > "$GQE_SETTINGS_CONFIG_PATH/resolution.txt"
     fi
 }
-
-if [ ! -d "$GQE_DATA/config" ]; then
-    echo -e "\033[31mError: Configuration folder is corrupted!\nAll settings will be reset to default\033[0m"
-    mkdir -p "$GQE_DATA/config"
-    echo "default" > "$GQE_DATA/config/dpi.txt"
-    echo "20" > "$GQE_DATA/config/audio_delay.txt"
-    echo "virglrenderer" > "$GQE_DATA/config/virgl_backend.txt"
-    echo "1024x768" > "$GQE_DATA/config/resolution.txt"
-    echo "C.UTF-8" > "$GQE_DATA/config/locale.txt"
-    echo "Etc/UTC" > "$GQE_DATA/config/timezone.txt"
-else
-    check_config_files
-fi
 
 # Refactored pre-check section: misc, prefix, X11, audio, backend, config (done)
 
@@ -841,7 +831,7 @@ fi
 DISPLAY_NUM=13
 DISPLAY=":${DISPLAY_NUM}"
 VNC_PORT=5913
-VNC_GEOMETRY=$(cat "$GQE_DATA/config/resolution.txt")
+VNC_GEOMETRY=$(cat "$GQE_SETTINGS_CONFIG_PATH/resolution.txt")
 
 # ========== Helper functions ==========
 # Kill old processes matching the given name; silently skip if none match
@@ -858,17 +848,29 @@ fi
 # ========== 2. Per-mode startup actions (details kept inside functions) ==========
 # Local termux-x11: clean old processes first; pass -dpi only when DPI is set
 start_termux_x11() {
-    kill_if_running termux-x11
-    if [ "$GQE_NO_DPI" != 1 ] && [ -n "$GQE_DISPLAY_DPI" ]; then
-        termux-x11 "$DISPLAY" -dpi "$GQE_DISPLAY_DPI" >/dev/null 2>&1 &
+    local dpi_value=$(cat "$GQE_SETTINGS_CONFIG_PATH/dpi.txt")
+    local GQE_DISPLAY_FPS=$(cat "$GQE_SETTINGS_CONFIG_PATH/fps.txt")
+
+    if [ "$GQE_DISPLAY_FPS" = "0" ]; then
+        GQE_FPS_PARAMETER=""
     else
-        termux-x11 "$DISPLAY" >/dev/null 2>&1 &
+        GQE_FPS_PARAMETER="-fakescreenfps $GQE_DISPLAY_FPS"
     fi
+
+    if [ "$dpi_value" = "default" ]; then
+        GQE_DPI_PARAMETER=""
+    else
+        GQE_DPI_PARAMETER="-dpi $dpi_value"
+    fi
+
+    kill_if_running termux-x11
+    termux-x11 "$DISPLAY" "$GQE_FPS_PARAMETER" "$GQE_DPI_PARAMETER" >/dev/null 2>&1 &
 }
 
 termux_x11_preference() {
     local mode="$1"
     local resolution="$2"
+
     if [ "$mode" = "exact" ]; then
         termux-x11-preference displayResolutionMode:$mode displayResolutionExact:${resolution} >/dev/null 2>&1 || echo "Failed to change resolution; you may need to set it manually"
     else
@@ -877,7 +879,7 @@ termux_x11_preference() {
 }
 
 change_resolution() {
-    local resolution=$(cat "$GQE_DATA/config/resolution.txt")
+    local resolution=$(cat "$GQE_SETTINGS_CONFIG_PATH/resolution.txt")
 
     if ! am start -W -n com.termux.x11/.MainActivity; then
         echo "Failed to launch Termux-x11 automatically; make sure it is installed"
@@ -936,7 +938,7 @@ fi
 # Backend
 if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
     kill_if_running virgl
-    if [ "$(cat "$GQE_DATA/config/virgl_backend.txt")" = "virglrenderer" ]; then
+    if [ "$(cat "$GQE_SETTINGS_CONFIG_PATH/virgl_backend.txt")" = "virglrenderer" ]; then
         virgl_test_server --use-gles --use-egl-surfaceless > "$GQE_CONFIG_PATH/log.txt" 2>&1 &
     else
         virgl_test_server_android --angle-vulkan > "$GQE_CONFIG_PATH/log.txt" 2>&1 &
@@ -946,13 +948,13 @@ fi
 
 # Start Wine Desktop
 export LD_LIBRARY_PATH="$GQE_DATA/lib":$LD_LIBRARY_PATH
-export resolution=$(cat "$GQE_DATA/config/resolution.txt")
+export resolution=$(cat "$GQE_SETTINGS_CONFIG_PATH/resolution.txt")
 env \
 DISPLAY=:13 \
 PULSE_SERVER=127.0.0.1 \
-PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
-TZ=$(cat "$GQE_DATA/config/timezone.txt") \
-LC_ALL=$(cat "$GQE_DATA/config/locale.txt") \
+PULSE_LATENCY_MSEC="$(cat $GQE_SETTINGS_CONFIG_PATH/audio_delay.txt)" \
+TZ=$(cat "$GQE_SETTINGS_CONFIG_PATH/timezone.txt") \
+LC_ALL=$(cat "$GQE_SETTINGS_CONFIG_PATH/locale.txt") \
 grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # Cleanup

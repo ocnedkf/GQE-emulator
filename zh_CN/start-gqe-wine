@@ -719,7 +719,7 @@ fix_wine_prefix() {
         exit 1
     fi
     if ! cp -a "$TMPDIR/.gqe-wine/drive_c/." "$GQE_DATA/.wine/drive_c/"; then
-        echo "修复文件复制失败，临时前缀已保留在 $HOME/.gqe-wine"
+        echo "修复文件复制失败，临时前缀已保留在 $TMPDIR/.gqe-wine"
         exit 1
     fi
     rm -rf "$TMPDIR/.gqe-wine"

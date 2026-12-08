@@ -1,11 +1,11 @@
 <!-- markdownlint-disable -->
 <!-- cspell:disable -->
 
-[![中文](https://img.shields.io/badge/lang-中文-red.svg)](https://github.com/ocnedkf/GQE-emulator/blob/v0.4.2-beta/README-zh_CN.md)
+[![中文](https://img.shields.io/badge/lang-中文-red.svg)](https://github.com/ocnedkf/GQE-emulator/blob/v0.4.3-beta/README-zh_CN.md)
 [![English](https://img.shields.io/badge/lang-English-blue.svg)](README.md)
 
 > [!NOTE]
-> You are currently in the v0.4.2-beta channel.
+> You are currently in the v0.4.3-beta channel.
 
 > [!WARNING]
 > This emulator is currently in beta and may contain undiscovered bugs. We apologize for any inconvenience and appreciate your understanding.
@@ -23,7 +23,7 @@ Have an improvement? Submit a pull request—we welcome constructive contributio
 Run the following command in Termux. Make sure to use the 64-bit version.
 
 ```bash
-curl -s -o g https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/install-sh && chmod +x g && ./g
+curl -s -o g https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/install-sh && chmod +x g && ./g
 ```
 
 # Launch GQE
@@ -51,7 +51,7 @@ Open the settings menu with `start-gqe -s` or `start-gqe --settings`.
 
 The menu provides the following options:
 
-- **Display:** Select a preset resolution or enter a custom resolution in `WIDTHxHEIGHT` format. You can also enter a DPI value. If the resolution is missing or invalid, GQE uses `1024x768`; invalid DPI values are ignored.
+- **Display:** Select a preset resolution or enter a custom resolution in `WIDTHxHEIGHT` format. You can also enter a DPI value. If the resolution is missing or invalid, GQE uses `1024x768`; invalid DPI values are ignored; In addition, you can also adjust the newly added frame rate settings in this version, allowing you to customize the maximum displayed frame rate, up to 600.
 - **Audio:** Enter and save an audio latency value in milliseconds.
 - **Wine:** Configure DLL overrides or view Wine information.
 - **Drive letters:** Add, remove, or view drive-letter mappings.
@@ -95,7 +95,7 @@ Run `start-gqe -f` to repair or reinitialize the Wine prefix.
 Run the following command:
 
 ```bash
-curl -s -o u https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/uninstall-gqe && chmod +x u && ./u
+curl -s -o u https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/uninstall-gqe && chmod +x u && ./u
 ```
 
 > [!WARNING]

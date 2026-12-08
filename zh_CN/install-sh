@@ -73,7 +73,7 @@ sleep 1
 
 echo -e "请授予存储权限\n"
 echo -e "若已授权可忽略\n"
-termux-setup-storage >/dev/null 2>&1 & sleep 0
+termux-setup-storage >/dev/null 2>&1 &
 PID=$!
 wait $PID
 if [ ! -e $HOME/storage ]; then

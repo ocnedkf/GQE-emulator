@@ -699,6 +699,7 @@ gqe_settings_menu() {
     done
 }
 
+export TMPDIR="$PREFIX/tmp"
 fix_wine_prefix() {
     read -e -p "Are you sure you want to try to repair the Wine prefix? [y/n] " response
     if [ "$response" != "y" ]; then

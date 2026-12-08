@@ -1,0 +1,24 @@
+name: Bash check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  bash-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check Bash script syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' script; do
+            first_line=''
+            IFS= read -r first_line < "$script" || true
+            if [[ "$first_line" == '#!'* && "$first_line" == *bash* ]]; then
+              printf 'Checking %s\n' "$script"
+              bash -n "$script"
+            fi
+          done < <(git ls-files -z)

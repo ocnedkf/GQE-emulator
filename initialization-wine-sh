@@ -25,6 +25,8 @@ export GALLIUM_HUD=simple,fps
 EOF
 }
 
+cd "$HOME"
+
 if [ "$1" = "var" ]; then
   mkdir -p "$GQE_CONFIG_PATH"
   var_all > $GQE_CONFIG_PATH/all_var.txt
@@ -60,8 +62,9 @@ dll_overrides(){
 }
 
 setup_config_file() {
-  local file_list=(mesa_var.txt mesa_var_v.txt mesa_var_f.txt all_var.txt dxvk_settings.ini)
-  local content_list=(virpipe "" "" all_var "dxvk.hud = 1")
+  local GQE_CONFIG_PATH=$HOME/storage/shared/.gqe-start
+  local file_list=(mesa_var.txt mesa_var_v.txt mesa_var_f.txt dxvk_settings.ini)
+  local content_list=(virpipe "" "" "dxvk.hud = 1")
   local settings_file_list=(dpi audio_delay virgl_backend resolution locale timezone fps)
   local settings_content_list=(default 20 virglrenderer 1024x768 C.UTF-8 Etc/UTC 0)
   local GQE_CONFIG_PATH="$HOME/storage/shared/.gqe-start"
@@ -74,6 +77,8 @@ setup_config_file() {
   for i in "${!file_list[@]}"; do
     echo "${content_list[$i]}" > "$GQE_CONFIG_PATH/${file_list[$i]}"
   done
+
+  all_var > "$GQE_CONFIG_PATH/all_var.txt"
 }
 
 rm -rf $WINEPREFIX

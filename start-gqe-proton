@@ -79,7 +79,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-proton-sh" "35D1BB8743162A6C3FC7B4C619F7D570BBA5B2A6E27D4AC92BB81503701B0532" "initialization-sh" "initialization script"
+    download_file "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-proton-sh" "BCE61682DD0877669C00703599892F0FCD400C65140C847EB1932901907642CB" "initialization-sh" "initialization script"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -787,12 +787,12 @@ check_config_files() {
         echo -e "\033[31mError: Configuration folder is corrupted!\nAll settings will be reset to default\033[0m"
         mkdir -p "$GQE_SETTINGS_CONFIG_PATH"
         for i in "${!file_list[@]}"; do
-            echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+            echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}".txt
         done
     else
         for i in "${!file_list[@]}"; do
             if [ ! -s "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}.txt" ]; then
-                echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+                echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}".txt
             fi
         done
     fi
@@ -938,7 +938,7 @@ fi
 
 # Backend
 if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
-    kill_if_running virgl
+    kill_if_running virgl_test_server
     if [ "$(cat "$GQE_SETTINGS_CONFIG_PATH/virgl_backend.txt")" = "virglrenderer" ]; then
         virgl_test_server --use-gles --use-egl-surfaceless > "$GQE_CONFIG_PATH/log.txt" 2>&1 &
     else

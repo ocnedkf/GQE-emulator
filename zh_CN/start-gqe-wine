@@ -79,7 +79,7 @@ EOF
 }
 
 reinit() {
-    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-wine-sh" "5C5224252C06B8B10DADCE9E617CDA96E03F8C054F08934BB31B84F76A9E4394" "initialization-sh" "初始化脚本"
+    download_file "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.3-beta/initialization-wine-sh" "F64EF6B5BBE42E9CEA961AB2E00A0898D80F3AF4635DF327DD93110D40D18573" "initialization-sh" "初始化脚本"
     mv "$PREFIX/tmp/initialization-sh" .
     chmod +x initialization-sh
     source ./initialization-sh "$1"
@@ -792,15 +792,15 @@ check_config_files() {
     local resolution=$(cat "$GQE_SETTINGS_CONFIG_PATH/resolution.txt")
 
     if [ ! -d "$GQE_SETTINGS_CONFIG_PATH" ]; then
-        echo -e "\033[31mError: Configuration folder is corrupted!\nAll settings will be reset to default\033[0m"
+        echo -e "\033[31m错误：配置目录损坏！所有设置将会恢复默认\033[0m"
         mkdir -p "$GQE_SETTINGS_CONFIG_PATH"
         for i in "${!file_list[@]}"; do
-            echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+            echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}".txt
         done
     else
         for i in "${!file_list[@]}"; do
             if [ ! -s "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}.txt" ]; then
-                echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}"
+                echo "${content_list[$i]}" > "$GQE_SETTINGS_CONFIG_PATH/${file_list[$i]}".txt
             fi
         done
     fi
@@ -945,7 +945,7 @@ fi
 
 # 后端
 if [ "$(cat "$GQE_CONFIG_PATH/mesa_var.txt")" = virpipe ]; then
-    kill_if_running virgl
+    kill_if_running virgl_test_server
     if [ "$(cat "$GQE_DATA/config/virgl_backend.txt")" = "virglrenderer" ]; then
         virgl_test_server --use-gles --use-egl-surfaceless > "$GQE_CONFIG_PATH/log.txt" 2>&1 &
     else

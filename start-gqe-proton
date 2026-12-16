@@ -389,7 +389,7 @@ gqe_config_settings() {
         pkg i --reinstall nano
         if [ ! -f "$PREFIX/bin/nano" ]; then
             echo -e "Installation failed; please try again\n"
-            return 0
+            return 1
         fi
     fi
 
@@ -808,6 +808,7 @@ check_config_files() {
     fi
 }
 
+check_config_files
 # Refactored pre-check section: misc, prefix, X11, audio, backend, config (done)
 
 # Misc

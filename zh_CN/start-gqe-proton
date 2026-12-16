@@ -394,7 +394,7 @@ gqe_config_settings() {
         pkg i --reinstall nano
         if [ ! -f "$PREFIX/bin/nano" ]; then
             echo -e "安装失败，请重试\n"
-            continue
+            return 1
         fi
     fi
     while true; do
@@ -814,6 +814,7 @@ check_config_files() {
     fi
 }
 
+check_config_files
 # 重构前置检查，包括 杂项 前缀 X11 音频 后端 配置（已完成）
 
 # 杂项

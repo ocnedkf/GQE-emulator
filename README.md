@@ -51,7 +51,7 @@ Open the settings menu with `start-gqe -s` or `start-gqe --settings`.
 
 The menu provides the following options:
 
-- **Display:** Select a preset resolution or enter a custom resolution in `WIDTHxHEIGHT` format. You can also enter a DPI value. If the resolution is missing or invalid, GQE uses `1024x768`; invalid DPI values are ignored; In addition, you can also adjust the newly added frame rate settings in this version, allowing you to customize the maximum displayed frame rate, up to 600.
+- **Display:** Select a preset resolution or enter a custom resolution in `WIDTHxHEIGHT` format. You can also enter a DPI value. If the resolution is missing or invalid, GQE uses `1024x768`; invalid DPI values are ignored; In addition, you can also adjust the newly added frame rate settings in this version, allowing you to customize the maximum displayed frame rate, up to 600 (Only when using DXVK).
 - **Audio:** Enter and save an audio latency value in milliseconds.
 - **Wine:** Configure DLL overrides or view Wine information.
 - **Drive letters:** Add, remove, or view drive-letter mappings.

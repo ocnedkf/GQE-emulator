@@ -162,7 +162,7 @@ while true; do
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/initialization-proton-sh" \
             "B7FD514DB22167BD3DEAF7DD473B8F56C8E8710DCFEC7C2A991C88F60AE9C7A2" \
             "https://raw.githubusercontent.com/ocnedkf/GQE-emulator/refs/heads/v0.4.2-beta/start-gqe-proton" \
-            "215D393A6B2840B4811E610E05E69144095BCF2E40D5845CDAABF4D137E5018F"
+            "A6A459BE5B898C7BA78795C2529A62C340EB77183EAE8CAA4FE45AD3857BC8A3"
         break
     else
         clear

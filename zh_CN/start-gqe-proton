@@ -188,7 +188,7 @@ gqe_display_settings() {
                 echo "[HKEY_CURRENT_USER\Software\Wine\Fonts]" >> dpiset.reg
                 printf '"LogPixels"=dword:%s\n' "$DPI_HEX" >> dpiset.reg
                 echo "regedit /s Z:\\home\\dpiset.reg" > set.bat
-                grun "$BOX64" wine64 Z:\\home\\set.bat >/dev/null 2>&1
+                grun "$BOX64" wine Z:\\home\\set.bat >/dev/null 2>&1
                 rm -f set.bat dpiset.reg
 
                 echo "DPI已保存为: $dpi_value"
@@ -823,8 +823,8 @@ if [ "$FREE_KB" -lt 1048576 ]; then
     echo "检测到可用存储空间低 — GQE 可能会出现延迟或故障"
 fi
 
-if ps a | grep -q '[w]ine64'; then
-    grun "$BOX64" wine64 wineboot -k >/dev/null 2>&1
+if ps a | grep -q '[w]ine'; then
+    grun "$BOX64" wine wineboot -k >/dev/null 2>&1
 fi
 
 # 前缀
@@ -965,7 +965,7 @@ PULSE_LATENCY_MSEC="$(cat $GQE_SETTINGS_CONFIG_PATH/audio_delay.txt)" \
 DXVK_CONFIG="dxgi.maxFrameRate=$(cat "$GQE_SETTINGS_CONFIG_PATH/fps.txt");d3d9.maxFrameRate=$(cat "$GQE_SETTINGS_CONFIG_PATH/fps.txt");dxvk.maxFrameRate=$(cat "$GQE_SETTINGS_CONFIG_PATH/fps.txt")" \
 TZ=$(cat "$GQE_SETTINGS_CONFIG_PATH/timezone.txt") \
 LC_ALL="$(cat "$GQE_SETTINGS_CONFIG_PATH/locale.txt")" \
-grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun --findlib "$BOX64" wine explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # 清理工作
 if [ "$GQE_ONLY_VNC" = "1" ]; then

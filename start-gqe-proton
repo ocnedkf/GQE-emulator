@@ -825,8 +825,8 @@ if [ "$FREE_KB" -lt 1048576 ]; then
     echo "Low available storage detected — GQE may experience lag or failures"
 fi
 
-if ps a | grep -q '[w]ine64'; then
-    grun "$BOX64" wine64 wineboot -k >/dev/null 2>&1
+if ps a | grep -q '[w]ine'; then
+    grun "$BOX64" wine wineboot -k >/dev/null 2>&1
 fi
 
 # Wine prefix
@@ -953,7 +953,7 @@ PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
 LC_ALL=$(cat "$GQE_DATA/config/locale.txt") \
-grun --findlib "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun --findlib "$BOX64" wine explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 # Cleanup
 if [ "$GQE_ONLY_VNC" = "1" ]; then

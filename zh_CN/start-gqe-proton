@@ -259,7 +259,7 @@ gqe_wine_settings() {
             ;;
         2)
             clear
-            echo -e "Wine 信息\n\nWine 版本: 9.16-custom\nWine 前缀路径: $GQE_DATA/.wine\nWine 模式: Wow64\nWine 构建 by ocnedkf"
+            echo -e "Wine 信息\n\nWine 版本: proton-11.0-custom\nWine 前缀路径: $GQE_DATA/.wine\nWine 模式: Wow64\nWine 构建 by ocnedkf"
             read -p "按任意键返回..." -n1 -s
             clear
             ;;
@@ -811,7 +811,7 @@ PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
 LC_ALL=zh_CN.UTF-8 \
-grun "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun "$BOX64" wine explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 if [ "$GQE_ONLY_VNC" = "1" ]; then
     pkill -f vncserver

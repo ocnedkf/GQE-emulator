@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/env bash
 
-trap 'clear; echo "关闭中..."; if ps a | grep -q "[w]ine"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
+trap 'clear; echo "关闭中..."; if ps a | grep -q "[w]ine64"; then /data/data/com.termux/files/usr/bin/kill-gqe; fi; exit 130' 2 3
 
 export HOME="/data/data/com.termux/files/home"
 if [ ! -d "$HOME/storage" ]; then
@@ -300,7 +300,7 @@ gqe_drive_settings() {
                     continue
                 fi
 
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
                 if [ -L "$link" ] || [ -e "$link" ]; then
                     echo "错误: 盘符 $drive_letter 已存在，请选择其他盘符名称..."
@@ -324,7 +324,7 @@ gqe_drive_settings() {
                     echo "错误: 盘符名称不能为空..."
                     continue
                 fi
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
 
                 if [ ! -L "$link" ]; then
@@ -486,7 +486,7 @@ gqe_backend_settings() {
                                 break
                             fi
                             echo "正在安装..."
-                            pkg i --reinstall virglrenderer >/dev/null 2>&1
+                            pkg i --reinstall virglrenderer-android >/dev/null 2>&1
                             if ! command -v virgl_test_server_android >/dev/null 2>&1; then
                                 echo "安装失败，未找到 virgl_test_server_android"
                                 break

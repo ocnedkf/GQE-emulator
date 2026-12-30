@@ -259,7 +259,7 @@ gqe_wine_settings() {
             ;;
         2)
         clear
-            echo -e "Wine information\n\nWine version: 9.16-custom\nWine prefix path: $GQE_DATA/.wine\nWine mode: Wow64\nWine build by ocnedkf"
+            echo -e "Wine information\n\nWine version: proton-11.0-custom\nWine prefix path: $GQE_DATA/.wine\nWine mode: Wow64\nWine build by ocnedkf"
             read -p "Press any key to return..." -n1 -s
             clear
             ;;
@@ -300,7 +300,7 @@ gqe_drive_settings() {
                     continue
                 fi
 
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
                 if [ -L "$link" ] || [ -e "$link" ]; then
                     echo "Error: Drive letter $drive_letter already exists; please choose another drive letter..."
@@ -323,7 +323,7 @@ gqe_drive_settings() {
                     echo "Error: Drive letter cannot be empty..."
                     continue
                 fi
-                drive_letter=${drive_letter^^}
+                drive_letter=${drive_letter,,}
                 link="$DOSDIR/${drive_letter}:"
 
                 if [ ! -L "$link" ]; then
@@ -478,7 +478,7 @@ gqe_backend_settings() {
                                     break
                                 fi
                                 echo "Installing..."
-                                pkg i --reinstall virglrenderer >/dev/null 2>&1
+                                pkg i --reinstall virglrenderer-android >/dev/null 2>&1
                                 if ! command -v virgl_test_server_android >/dev/null 2>&1; then
                                     echo "Installation failed; could not find virgl_test_server_android"
                                     break
@@ -617,7 +617,6 @@ for arg in "$@"; do
     case $arg in
         -v | --version)
             show_version
-            exit 0
             ;;
         -h | --help)
             show_help
@@ -753,7 +752,7 @@ if [ "$GQE_WITH_VNC" = "1" ]; then
         pkill -f vncserver
     fi
     termux-x11 :13 >/dev/null 2>&1 &
-    x11vnc -display :13 -nopw -forever -shared &
+    x11vnc -display "$DISPLAY" -N -forever -nopw -shared >/dev/null 2>&1 &
     echo "VNC service started; connect to localhost:13"
 elif [ "$GQE_ONLY_VNC" = "1" ]; then
     vncserver -rfbport 5913 -SecurityTypes None -geometry 1024x768 :13 &
@@ -798,7 +797,7 @@ DISPLAY=:13 \
 PULSE_SERVER=127.0.0.1 \
 PULSE_LATENCY_MSEC="$(cat $GQE_DATA/config/audio_delay.txt)" \
 TZ=$(cat "$GQE_DATA/config/timezone.txt") \
-grun "$BOX64" wine64 explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
+grun "$BOX64" wine explorer "/desktop=shell,$resolution" Z:\\home\\storage\\shared\\.gqe-start\\start-gqe-v0.4.bat > "$GQE_CONFIG_PATH/log.txt" 2>&1
 
 if [ "$GQE_ONLY_VNC" = "1" ]; then
     pkill -f vncserver
